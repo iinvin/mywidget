@@ -21,11 +21,40 @@
     .top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
+    }
+    .day-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .day { font-size: 18px; font-weight: 700; }
     .meta { font-size: 12px; color: #9aa4b2; }
+    .switcher {
+      display: inline-flex;
+      background: #14171c;
+      border: 1px solid #2b313a;
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .switch-btn {
+      border: none;
+      background: transparent;
+      color: #9aa4b2;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .switch-btn.active {
+      background: #2b3442;
+      color: #ffffff;
+    }
     .next-box {
       background: #232933;
       border: 1px solid #354152;
@@ -97,8 +126,14 @@
 <body>
   <div class="card">
     <div class="top">
-      <div class="day" id="dayName">Пятница</div>
-      <div class="meta" id="metaText">1Нх-9</div>
+      <div class="day-wrap">
+        <div class="day" id="dayName">Пятница</div>
+        <div class="meta" id="metaText">1Нх-9</div>
+      </div>
+      <div class="switcher">
+        <button class="switch-btn active" id="btnToday" type="button">Сегодня</button>
+        <button class="switch-btn" id="btnTomorrow" type="button">Завтра</button>
+      </div>
     </div>
 
     <div class="next-box">
@@ -134,6 +169,13 @@
       }
     };
 
+    // Всё, что связано с танцами (кроме концертов), по умолчанию на Рашпилевской
+    function resolveLocation(dayLocation, item) {
+      if (item && item.location) return item.location;
+      if (item && item.isDance && !item.isConcert) return "rashpilevskaya";
+      return dayLocation;
+    }
+
     const schedule = {
       5: { // Пятница
         location: "sormovskaya",
@@ -158,7 +200,7 @@
             time: "14:20–15:55",
             title: "3 пара (7–8 ур.) · ОДП.03 Математика",
             note: "Савина А.М. · к. 32",
-            badge: "Вроде экзамен 4 курса в 15:30"
+            badge: "Ориентировочно экзамен 4 курса в 15:30 на Рашпилевской"
           }
         ]
       },
@@ -170,14 +212,16 @@
             end: 14 * 60 + 10,
             time: "08:30–14:10",
             title: "День специальности",
-            note: "Корпус на Рашпилевской"
+            note: "Рашпилевская",
+            isDance: true
           },
           {
             start: 14 * 60 + 15,
             end: 14 * 60 + 45,
             time: "14:15–14:45",
-            title: "Закачка тела, колен и т.п.",
-            note: "30 минут после занятий"
+            title: "Закачка тела и колен",
+            note: "30 минут после занятий",
+            isDance: true
           }
         ]
       }
@@ -190,79 +234,104 @@
       return `${hh}:${mm}`;
     }
 
-    const now = new Date();
-    const dayIdx = now.getDay();
-    const tomorrowIdx = (dayIdx + 1) % 7;
     const days = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
-    const dateStr = now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+    const baseNow = new Date();
+    const curMin = baseNow.getHours() * 60 + baseNow.getMinutes();
 
-    const todayData = schedule[dayIdx] || null;
-    const todayRoute = todayData ? routes[todayData.location] : null;
+    function renderView(mode) {
+      const isTomorrow = mode === "tomorrow";
+      const targetDate = new Date(baseNow);
+      if (isTomorrow) targetDate.setDate(targetDate.getDate() + 1);
 
-    document.getElementById("dayName").textContent = days[dayIdx];
-    document.getElementById("metaText").textContent = todayRoute
-      ? `${dateStr} · ${todayRoute.place}`
-      : `${dateStr} · 1Нх-9`;
+      const dayIdx = targetDate.getDay();
+      const nextDayIdx = (dayIdx + 1) % 7;
+      const dateStr = targetDate.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
 
-    const curMin = now.getHours() * 60 + now.getMinutes();
-    const routeBar = document.getElementById("routeBar");
-    routeBar.style.display = "none";
+      const dayData = schedule[dayIdx] || null;
+      const firstLocKey = dayData && dayData.items.length
+        ? resolveLocation(dayData.location, dayData.items[0])
+        : (dayData ? dayData.location : null);
+      const dayRoute = firstLocKey ? routes[firstLocKey] : null;
 
-    if (!todayData || !todayData.items.length) {
-      document.getElementById("nextMain").textContent = "На сегодня пар не записано";
-      const tomData = schedule[tomorrowIdx];
-      if (tomData && tomData.items.length) {
-        const tomRoute = routes[tomData.location];
-        const tomLeaveMin = tomData.items[0].start - TRAVEL_MINUTES;
-        document.getElementById("nextSub").textContent =
-          `Завтра (${days[tomorrowIdx]}): выход в ${formatTime(tomLeaveMin)} · ${tomRoute.transport}`;
-      } else {
-        document.getElementById("nextSub").textContent = "Скинь расписание на остальные дни, чтобы заполнить";
+      document.getElementById("dayName").textContent = days[dayIdx];
+      document.getElementById("metaText").textContent = dayRoute
+        ? `${dateStr} · ${dayRoute.place}`
+        : `${dateStr} · 1Нх-9`;
+
+      const routeBar = document.getElementById("routeBar");
+      routeBar.style.display = "none";
+
+      if (!dayData || !dayData.items.length) {
+        document.getElementById("nextLabel").textContent = isTomorrow ? "Завтра" : "Дальше";
+        document.getElementById("nextMain").textContent = "Расписание на этот день пока не добавлено";
+        const afterData = schedule[nextDayIdx];
+        if (afterData && afterData.items.length) {
+          const afterLoc = resolveLocation(afterData.location, afterData.items[0]);
+          const afterRoute = routes[afterLoc];
+          const afterLeave = formatTime(afterData.items[0].start - TRAVEL_MINUTES);
+          document.getElementById("nextSub").textContent =
+            `${days[nextDayIdx]}: выход в ${afterLeave} · ${afterRoute.transport}`;
+        } else {
+          document.getElementById("nextSub").textContent = "Скинь расписание, чтобы заполнить день";
+        }
+        document.getElementById("list").innerHTML =
+          `<div class="item"><div class="time">—</div><div class="title">Нет записей на этот день</div></div>`;
+        return;
       }
-      document.getElementById("list").innerHTML =
-        `<div class="item"><div class="time">—</div><div class="title">Расписание на этот день пока не добавлено</div></div>`;
-    } else {
-      const items = todayData.items;
+
+      const items = dayData.items;
       const firstStart = items[0].start;
       const leaveMin = firstStart - TRAVEL_MINUTES;
       const leaveStr = formatTime(leaveMin);
 
-      // Показываем плашку выхода только пока время выхода ещё не наступило
-      if (curMin < leaveMin) {
-        routeBar.style.display = "flex";
-        routeBar.textContent = `🚌 Выход в ${leaveStr} · ${todayRoute.transport}`;
-      }
-
-      const nextItem = items.find(i => curMin < i.end) || null;
-
-      if (!nextItem) {
-        document.getElementById("nextLabel").textContent = "На сегодня всё";
-        document.getElementById("nextMain").textContent = "Занятия закончились";
-        const tomData = schedule[tomorrowIdx];
-        if (tomData && tomData.items.length) {
-          const tomRoute = routes[tomData.location];
-          const tomLeave = formatTime(tomData.items[0].start - TRAVEL_MINUTES);
-          document.getElementById("nextSub").textContent =
-            `Завтра (${days[tomorrowIdx]}): выход в ${tomLeave} (${tomRoute.transport})`;
-        } else {
-          document.getElementById("nextSub").textContent = "Можно отдыхать";
+      if (isTomorrow) {
+        if (dayRoute) {
+          routeBar.style.display = "flex";
+          routeBar.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
         }
-      } else if (curMin < firstStart) {
-        const prefix = curMin < leaveMin ? `Выход в ${leaveStr} → ` : "";
-        document.getElementById("nextLabel").textContent =
-          curMin < leaveMin ? "Дальше · Дорога и 1-я пара" : "Дальше · Ближайшая пара";
-        document.getElementById("nextMain").textContent = `${prefix}${nextItem.time} — ${nextItem.title}`;
-        document.getElementById("nextSub").textContent =
-          curMin < leaveMin
-            ? `${todayRoute.transport} · ${nextItem.note || ""}`
-            : (nextItem.note || "");
+        document.getElementById("nextLabel").textContent = "План на завтра";
+        document.getElementById("nextMain").textContent = `Выход в ${leaveStr} → ${items[0].time} — ${items[0].title}`;
+        document.getElementById("nextSub").textContent = dayRoute
+          ? `${dayRoute.transport} · ${items[0].note || ""}`
+          : (items[0].note || "");
       } else {
-        const isNow = curMin >= nextItem.start && curMin < nextItem.end;
-        document.getElementById("nextLabel").textContent = isNow ? "Дальше · Сейчас идёт" : "Дальше · Следующее";
-        document.getElementById("nextMain").textContent = `${nextItem.time} — ${nextItem.title}`;
-        document.getElementById("nextSub").textContent = nextItem.badge
-          ? `${nextItem.note} · ${nextItem.badge}`
-          : (nextItem.note || "");
+        if (curMin < leaveMin && dayRoute) {
+          routeBar.style.display = "flex";
+          routeBar.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
+        }
+
+        const nextItem = items.find(i => curMin < i.end) || null;
+
+        if (!nextItem) {
+          document.getElementById("nextLabel").textContent = "На сегодня всё";
+          document.getElementById("nextMain").textContent = "Занятия закончились";
+          const tomData = schedule[nextDayIdx];
+          if (tomData && tomData.items.length) {
+            const tomLoc = resolveLocation(tomData.location, tomData.items[0]);
+            const tomRoute = routes[tomLoc];
+            const tomLeave = formatTime(tomData.items[0].start - TRAVEL_MINUTES);
+            document.getElementById("nextSub").textContent =
+              `Завтра (${days[nextDayIdx]}): выход в ${tomLeave} (${tomRoute.transport})`;
+          } else {
+            document.getElementById("nextSub").textContent = "Можно отдыхать";
+          }
+        } else if (curMin < firstStart) {
+          const prefix = curMin < leaveMin ? `Выход в ${leaveStr} → ` : "";
+          document.getElementById("nextLabel").textContent =
+            curMin < leaveMin ? "Дальше · Дорога и 1-я пара" : "Дальше · Ближайшая пара";
+          document.getElementById("nextMain").textContent = `${prefix}${nextItem.time} — ${nextItem.title}`;
+          document.getElementById("nextSub").textContent =
+            curMin < leaveMin && dayRoute
+              ? `${dayRoute.transport} · ${nextItem.note || ""}`
+              : (nextItem.note || "");
+        } else {
+          const isNow = curMin >= nextItem.start && curMin < nextItem.end;
+          document.getElementById("nextLabel").textContent = isNow ? "Дальше · Сейчас идёт" : "Дальше · Следующее";
+          document.getElementById("nextMain").textContent = `${nextItem.time} — ${nextItem.title}`;
+          document.getElementById("nextSub").textContent = nextItem.badge
+            ? `${nextItem.note} · ${nextItem.badge}`
+            : (nextItem.note || "");
+        }
       }
 
       document.getElementById("list").innerHTML = items.map(i => `
@@ -276,6 +345,23 @@
         </div>
       `).join("");
     }
+
+    const btnToday = document.getElementById("btnToday");
+    const btnTomorrow = document.getElementById("btnTomorrow");
+
+    btnToday.addEventListener("click", () => {
+      btnToday.classList.add("active");
+      btnTomorrow.classList.remove("active");
+      renderView("today");
+    });
+
+    btnTomorrow.addEventListener("click", () => {
+      btnTomorrow.classList.add("active");
+      btnToday.classList.remove("active");
+      renderView("tomorrow");
+    });
+
+    renderView("today");
   </script>
 </body>
 </html>
