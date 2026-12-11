@@ -10,71 +10,68 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #121417;
       color: #f3f5f7;
-      padding: 16px;
+      padding: 14px;
     }
     .card {
       background: #1c2026;
       border: 1px solid #2b313a;
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px 16px;
     }
     .header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .day { font-size: 20px; font-weight: 700; }
     .date { font-size: 13px; color: #9aa4b2; }
+    .sub { font-size: 12px; color: #9aa4b2; margin-bottom: 10px; }
     .item {
       display: flex;
       gap: 12px;
-      padding: 10px 0;
+      padding: 8px 0;
       border-top: 1px solid #262c35;
     }
     .time {
-      min-width: 92px;
+      min-width: 94px;
       font-weight: 600;
       color: #7cc4fa;
-      font-size: 14px;
+      font-size: 13px;
     }
-    .title { font-size: 15px; font-weight: 500; }
+    .title { font-size: 14px; font-weight: 500; }
     .note { font-size: 12px; color: #9aa4b2; margin-top: 2px; }
+    .tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(250, 176, 5, 0.16);
+      color: #ffd43b;
+      font-size: 11px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="header">
-      <div class="day" id="dayName">День</div>
-      <div class="date" id="dateText"></div>
+      <div class="day" id="dayName">Пятница</div>
+      <div class="date" id="dateText">11 декабря</div>
     </div>
+    <div class="sub">1Нх-9 · Ул. Сормовская, 5\1</div>
     <div id="list"></div>
   </div>
 
   <script>
-    // Меняй этот блок под актуальное расписание (0 = вс, 1 = пн, 2 = вт, 3 = ср, 4 = чт, 5 = пт, 6 = сб)
     const schedule = {
-      1: [
-        { time: "09:00–10:30", title: "Учебные пары", note: "По расписанию дня" },
-        { time: "После обеда", title: "Дела / смена", note: "Обновить при переносах" }
-      ],
-      2: [
-        { time: "День", title: "Занятия и ансамбль", note: "Вечером — репетиция / дела" }
-      ],
-      3: [
-        { time: "День", title: "Специальность и пары", note: "Проверить изменения дня" }
-      ],
-      4: [
-        { time: "День", title: "Занятия и ансамбль", note: "По актуальному списку" }
-      ],
       5: [
-        { time: "11:30+", title: "Актуальный план на пятницу", note: "Подставить свои пункты" }
-      ],
-      6: [
-        { time: "День", title: "Специальность", note: "По субботнему графику" }
-      ],
-      0: [
-        { time: "Весь день", title: "Свободное время / смена", note: "Сверить планы" }
+        { time: "10:30–11:15", title: "ОДБ.05 Информатика", note: "Дутова Е.И. · к. 24" },
+        { time: "11:25–12:10", title: "ОДБ.05 Информатика", note: "Дутова Е.И. · к. 24" },
+        { time: "12:30–13:15", title: "ОДБ.05 Информатика", note: "Дутова Е.И. · к. 24" },
+        { time: "13:25–14:10", title: "ОДБ.05 Информатика", note: "Дутова Е.И. · к. 24" },
+        { time: "14:20–15:05", title: "ОДП.03 Математика", note: "Савина А.М. · к. 32" },
+        { time: "15:10–15:55", title: "ОДП.03 Математика", note: "Савина А.М. · к. 32", badge: "Вроде экзамен 4 курса в 15:30" }
       ]
     };
 
@@ -83,17 +80,19 @@
     document.getElementById("dayName").textContent = days[now.getDay()];
     document.getElementById("dateText").textContent = now.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
 
-    const items = schedule[now.getDay()] || [{ time: "—", title: "План не задан", note: "Добавь пункты в коде" }];
-    const container = document.getElementById("list");
-    container.innerHTML = items.map(i => `
+    const items = schedule[now.getDay()] || [{ time: "—", title: "Расписание на этот день не задано", note: "Обнови через ИИ" }];
+    document.getElementById("list").innerHTML = items.map(i => `
       <div class="item">
         <div class="time">${i.time}</div>
         <div>
           <div class="title">${i.title}</div>
           ${i.note ? `<div class="note">${i.note}</div>` : ""}
+          ${i.badge ? `<div class="tag">${i.badge}</div>` : ""}
         </div>
       </div>
     `).join("");
   </script>
 </body>
 </html>
+
+
