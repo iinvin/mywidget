@@ -206,15 +206,16 @@
 
     const curMin = now.getHours() * 60 + now.getMinutes();
     const routeBar = document.getElementById("routeBar");
+    routeBar.style.display = "none";
 
     if (!todayData || !todayData.items.length) {
       document.getElementById("nextMain").textContent = "На сегодня пар не записано";
       const tomData = schedule[tomorrowIdx];
       if (tomData && tomData.items.length) {
         const tomRoute = routes[tomData.location];
-        const leaveStr = formatTime(tomData.items[0].start - TRAVEL_MINUTES);
+        const tomLeaveMin = tomData.items[0].start - TRAVEL_MINUTES;
         document.getElementById("nextSub").textContent =
-          `Завтра (${days[tomorrowIdx]}): выход в ${leaveStr} · ${tomRoute.transport}`;
+          `Завтра (${days[tomorrowIdx]}): выход в ${formatTime(tomLeaveMin)} · ${tomRoute.transport}`;
       } else {
         document.getElementById("nextSub").textContent = "Скинь расписание на остальные дни, чтобы заполнить";
       }
@@ -226,8 +227,11 @@
       const leaveMin = firstStart - TRAVEL_MINUTES;
       const leaveStr = formatTime(leaveMin);
 
-      routeBar.style.display = "flex";
-      routeBar.textContent = `🚌 Выход в ${leaveStr} · ${todayRoute.transport}`;
+      // Показываем плашку выхода только пока время выхода ещё не наступило
+      if (curMin < leaveMin) {
+        routeBar.style.display = "flex";
+        routeBar.textContent = `🚌 Выход в ${leaveStr} · ${todayRoute.transport}`;
+      }
 
       const nextItem = items.find(i => curMin < i.end) || null;
 
@@ -244,12 +248,17 @@
           document.getElementById("nextSub").textContent = "Можно отдыхать";
         }
       } else if (curMin < firstStart) {
-        document.getElementById("nextLabel").textContent = "Дальше · Дорога и 1-й пункт";
-        document.getElementById("nextMain").textContent = `Выход в ${leaveStr} → ${nextItem.time} ${nextItem.title}`;
-        document.getElementById("nextSub").textContent = `${todayRoute.transport} · ${nextItem.note || ""}`;
+        const prefix = curMin < leaveMin ? `Выход в ${leaveStr} → ` : "";
+        document.getElementById("nextLabel").textContent =
+          curMin < leaveMin ? "Дальше · Дорога и 1-я пара" : "Дальше · Ближайшая пара";
+        document.getElementById("nextMain").textContent = `${prefix}${nextItem.time} — ${nextItem.title}`;
+        document.getElementById("nextSub").textContent =
+          curMin < leaveMin
+            ? `${todayRoute.transport} · ${nextItem.note || ""}`
+            : (nextItem.note || "");
       } else {
-        const status = curMin >= nextItem.start ? "Сейчас идёт" : "Следующее";
-        document.getElementById("nextLabel").textContent = `Дальше · ${status}`;
+        const isNow = curMin >= nextItem.start && curMin < nextItem.end;
+        document.getElementById("nextLabel").textContent = isNow ? "Дальше · Сейчас идёт" : "Дальше · Следующее";
         document.getElementById("nextMain").textContent = `${nextItem.time} — ${nextItem.title}`;
         document.getElementById("nextSub").textContent = nextItem.badge
           ? `${nextItem.note} · ${nextItem.badge}`
