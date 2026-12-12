@@ -3,223 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Расписание</title>
+  <title>Расписание · 1Нх-9</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #121417;
       color: #f3f5f7;
-      padding: 8px;
+      padding: 6px;
+    }
+    body.full-mode {
+      padding: 14px;
+      max-width: 780px;
+      margin: 0 auto;
     }
     .card {
       background: #1c2026;
       border: 1px solid #2b313a;
-      border-radius: 16px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 8px 10px;
+    }
+    body.full-mode .card {
+      border-radius: 18px;
+      padding: 16px;
     }
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding-right: 22px; /* запас под иконку обновления AnyWidget */
+    }
+    body.full-mode .top {
+      padding-right: 0;
+      margin-bottom: 12px;
     }
     .day-wrap {
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
+      min-width: 0;
+      cursor: pointer;
     }
-    .day { font-size: 16px; font-weight: 700; }
-    .meta { font-size: 11px; color: #9aa4b2; }
+    .day { font-size: 14.5px; font-weight: 700; }
+    body.full-mode .day { font-size: 20px; }
+    .meta { font-size: 10px; color: #9aa4b2; }
+    body.full-mode .meta { font-size: 12.5px; }
+
+    .controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
     .switcher {
       display: inline-flex;
       background: #14171c;
       border: 1px solid #2b313a;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 2px;
       gap: 2px;
-      flex-shrink: 0;
     }
     .switch-btn {
       border: none;
       background: transparent;
       color: #9aa4b2;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 8px;
+      padding: 3px 6px;
+      border-radius: 6px;
       cursor: pointer;
+    }
+    body.full-mode .switch-btn {
+      font-size: 12px;
+      padding: 5px 10px;
     }
     .switch-btn.active {
       background: #2b3442;
       color: #ffffff;
     }
+    .expand-link {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #7cc4fa;
+      background: rgba(124, 196, 250, 0.12);
+      border: 1px solid rgba(124, 196, 250, 0.28);
+      border-radius: 8px;
+      padding: 3px 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    body.full-mode .expand-link {
+      font-size: 11.5px;
+      padding: 5px 9px;
+    }
+
     .route-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 11px;
+      font-size: 10px;
       color: #8ce99a;
       background: rgba(64, 192, 87, 0.12);
       border: 1px solid rgba(64, 192, 87, 0.28);
-      border-radius: 10px;
-      padding: 6px 9px;
-      margin-bottom: 8px;
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
       font-weight: 500;
       text-decoration: none;
     }
-    .route-bar:active {
-      opacity: 0.8;
+    body.full-mode .route-bar {
+      font-size: 12.5px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      margin-bottom: 12px;
+    }
+    .route-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    body.full-mode .route-text {
+      white-space: normal;
     }
     .map-pill {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       color: #121417;
       background: #8ce99a;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
       flex-shrink: 0;
     }
+    body.full-mode .map-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+    }
+
     .split {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
       align-items: start;
+    }
+    body.full-mode .split {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
     }
     .pane {
       background: #232933;
       border: 1px solid #303846;
-      border-radius: 12px;
-      padding: 8px 9px;
+      border-radius: 10px;
+      padding: 6px 7px;
+      min-width: 0;
+    }
+    body.full-mode .pane {
+      border-radius: 14px;
+      padding: 12px 14px;
     }
     .pane-title {
-      font-size: 10px;
+      font-size: 9px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: #7cc4fa;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
+    body.full-mode .pane-title {
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
     .live-box {
       background: #1a1f27;
-      border-radius: 8px;
-      padding: 6px 8px;
-      margin-bottom: 6px;
-      border-left: 3px solid #7cc4fa;
+      border-radius: 7px;
+      padding: 5px 6px;
+      margin-bottom: 5px;
+      border-left: 2.5px solid #7cc4fa;
+    }
+    body.full-mode .live-box {
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      border-left-width: 3px;
     }
     .live-main {
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #ffffff;
-      line-height: 1.25;
+      line-height: 1.2;
     }
+    body.full-mode .live-main { font-size: 13.5px; }
     .live-sub {
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: #b4becb;
-      margin-top: 2px;
+      margin-top: 1px;
     }
+    body.full-mode .live-sub { font-size: 12px; margin-top: 3px; }
+
     .item {
-      padding: 5px 0;
+      padding: 4px 0;
       border-top: 1px solid #2d3542;
-      transition: opacity 0.2s;
     }
+    body.full-mode .item { padding: 8px 0; }
     .item:first-child { border-top: none; padding-top: 0; }
-    .item.past {
-      opacity: 0.42;
-    }
-    .item.past .item-line {
-      text-decoration: line-through;
-    }
+    .item.past { opacity: 0.42; text-decoration: line-through; }
     .item-line {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 600;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #f3f5f7;
     }
+    body.full-mode .item-line { font-size: 13px; }
     .item-sub {
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: #9aa4b2;
       margin-top: 1px;
     }
+    body.full-mode .item-sub { font-size: 11.5px; margin-top: 2px; }
     .badge {
       display: inline-block;
-      margin-top: 3px;
-      padding: 2px 6px;
-      border-radius: 999px;
+      margin-top: 2px;
+      padding: 1px 5px;
+      border-radius: 6px;
       background: rgba(250, 176, 5, 0.16);
       color: #ffd43b;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.15;
     }
+    body.full-mode .badge { font-size: 11px; padding: 2px 7px; }
+
     .side-block {
-      padding: 5px 0;
+      padding: 3.5px 0;
       border-top: 1px solid #2d3542;
     }
+    body.full-mode .side-block { padding: 8px 0; }
     .side-block:first-child { border-top: none; padding-top: 0; }
-    .side-top {
+    .side-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 4px;
     }
     .side-head {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: #e6ecf5;
-      line-height: 1.25;
+      line-height: 1.2;
     }
-    .side-head.focus-star {
-      color: #ffd43b;
-    }
+    body.full-mode .side-head { font-size: 12.5px; }
+    .side-head.star { color: #ffd43b; }
     .days-left {
-      font-size: 9.5px;
+      font-size: 8.5px;
       font-weight: 700;
       color: #7cc4fa;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .side-text {
-      font-size: 10.5px;
-      color: #b4becb;
-      margin-top: 2px;
-      line-height: 1.25;
+    body.full-mode .days-left { font-size: 11px; }
+    .side-mini {
+      font-size: 9px;
+      color: #aeb8c6;
+      line-height: 1.2;
+      margin-top: 1px;
     }
-    .bag-tag {
-      margin-top: 4px;
-      padding: 4px 6px;
-      border-radius: 7px;
-      background: #1a1f27;
-      font-size: 10px;
-      color: #cbd5e1;
-      line-height: 1.25;
-    }
+    body.full-mode .side-mini { font-size: 11.5px; margin-top: 3px; line-height: 1.35; }
+
+    .full-only { display: none; }
+    body.full-mode .full-only { display: block; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="top">
-      <div class="day-wrap">
+      <div class="day-wrap" id="dayHeaderClick" title="Открыть полную версию">
         <div class="day" id="dayName">Воскресенье</div>
         <div class="meta" id="metaText">1Нх-9</div>
       </div>
-      <div class="switcher">
-        <button class="switch-btn active" id="btnToday" type="button">Сегодня</button>
-        <button class="switch-btn" id="btnTomorrow" type="button">Завтра</button>
+      <div class="controls">
+        <div class="switcher">
+          <button class="switch-btn active" id="btnToday" type="button">Сегодня</button>
+          <button class="switch-btn" id="btnTomorrow" type="button">Завтра</button>
+        </div>
+        <a class="expand-link" id="expandLink" href="?full=1" target="_blank" rel="noopener noreferrer">Полный ↗</a>
       </div>
     </div>
 
     <a class="route-bar" id="routeBar" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
-      <span id="routeText"></span>
-      <span class="map-pill">Я.Карты ↗</span>
+      <span class="route-text" id="routeText"></span>
+      <span class="map-pill">Карты ↗</span>
     </a>
 
     <div class="split">
       <div class="pane">
-        <div class="pane-title">Пары и репетиции</div>
+        <div class="pane-title">Пары и зал</div>
         <div class="live-box">
           <div class="live-main" id="liveMain">Загрузка...</div>
           <div class="live-sub" id="liveSub"></div>
@@ -228,35 +308,50 @@
       </div>
 
       <div class="pane">
-        <div class="pane-title">Напоминалка</div>
+        <div class="pane-title">Важное</div>
         <div id="sideList"></div>
       </div>
+    </div>
+
+    <div class="pane full-only" style="margin-top: 12px;">
+      <div class="pane-title">Полный разбор дня и правила</div>
+      <div id="fullDetails"></div>
     </div>
   </div>
 
   <script>
+    const isFullView = new URLSearchParams(window.location.search).get("full") === "1";
+    if (isFullView) {
+      document.body.classList.add("full-mode");
+      document.getElementById("expandLink").style.display = "none";
+    }
+
     const routes = {
       sormovskaya: {
-        place: "Сормовская, 5\\1",
-        transport: "414 маршрутка → 14 троллейбус",
+        place: "Сормовская, 5/1",
+        transport: "414 → 14 тролл.",
+        fullTransport: "414 маршрутка → 14 троллейбус",
         travelMin: 90,
         mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A1%D0%BE%D1%80%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%205%2F1"
       },
       stavropolskaya: {
         place: "Ставропольская, 123Г",
-        transport: "414 маршрутка → 6 трамвай",
+        transport: "414 → 6 трамвай",
+        fullTransport: "414 маршрутка → 6 трамвай",
         travelMin: 90,
         mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%20123%D0%93"
       },
       rashpilevskaya: {
-        place: "Рашпилевская",
-        transport: "417 маршрутка до конечной → пешком",
+        place: "ул. Рашпилевская, 64",
+        transport: "417 до конечной",
+        fullTransport: "417 маршрутка до конечной → пешком · ул. Рашпилевская, 64",
         travelMin: 75,
-        mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A0%D0%B0%D1%88%D0%BF%D0%B8%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F"
+        mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%88%D0%BF%D0%B8%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2064"
       },
       chapaeva: {
         place: "Чапаева",
-        transport: "417 маршрутка до конечной → пешком",
+        transport: "417 до конечной",
+        fullTransport: "417 маршрутка до конечной → пешком",
         travelMin: 75,
         mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A7%D0%B0%D0%BF%D0%B0%D0%B5%D0%B2%D0%B0"
       }
@@ -281,8 +376,8 @@
             start: 14 * 60 + 30,
             end: 16 * 60 + 30,
             until: "16:30",
-            subject: "КПТ 3 курса · Сказка",
-            teacher: "Репетиция · Рашпилевская",
+            subject: "КПТ 3к · Сказка",
+            teacher: "Репетиция · ул. Рашпилевская, 64",
             isDance: true
           }
         ]
@@ -290,59 +385,17 @@
       1: {
         location: "sormovskaya",
         items: [
-          {
-            start: 8 * 60 + 30,
-            end: 9 * 60 + 15,
-            until: "09:15",
-            subject: "Разговоры о важном",
-            teacher: "Бирюкова П.А.",
-            room: "15"
-          },
-          {
-            start: 9 * 60 + 25,
-            end: 11 * 60 + 15,
-            until: "11:15",
-            subject: "Информатика",
-            teacher: "Дутова Е.И.",
-            room: "24"
-          },
-          {
-            start: 11 * 60 + 25,
-            end: 13 * 60 + 15,
-            until: "13:15",
-            subject: "Информатика",
-            teacher: "Дутова Е.И.",
-            room: "24"
-          },
-          {
-            start: 13 * 60 + 25,
-            end: 15 * 60 + 5,
-            until: "15:05",
-            subject: "Математика",
-            teacher: "Савина А.М.",
-            room: "24"
-          }
+          { start: 8 * 60 + 30, end: 9 * 60 + 15, until: "09:15", subject: "Разговоры о важном", teacher: "Бирюкова П.А.", room: "15" },
+          { start: 9 * 60 + 25, end: 11 * 60 + 15, until: "11:15", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
+          { start: 11 * 60 + 25, end: 13 * 60 + 15, until: "13:15", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
+          { start: 13 * 60 + 25, end: 15 * 60 + 5, until: "15:05", subject: "Математика", teacher: "Савина А.М.", room: "24" }
         ]
       },
       5: {
         location: "sormovskaya",
         items: [
-          {
-            start: 10 * 60 + 30,
-            end: 12 * 60 + 10,
-            until: "12:10",
-            subject: "Информатика",
-            teacher: "Дутова Е.И.",
-            room: "24"
-          },
-          {
-            start: 12 * 60 + 30,
-            end: 14 * 60 + 10,
-            until: "14:10",
-            subject: "Информатика",
-            teacher: "Дутова Е.И.",
-            room: "24"
-          },
+          { start: 10 * 60 + 30, end: 12 * 60 + 10, until: "12:10", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
+          { start: 12 * 60 + 30, end: 14 * 60 + 10, until: "14:10", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
           {
             start: 14 * 60 + 20,
             end: 15 * 60 + 55,
@@ -350,71 +403,25 @@
             subject: "Математика",
             teacher: "Савина А.М.",
             room: "32",
-            badge: "Ориентировочно экзамен 4 курса в 15:30 на Рашпилевской"
+            badge: "4к в 15:30 · Рашпилевская, 64"
           }
         ]
       },
       6: {
         location: "rashpilevskaya",
         items: [
-          {
-            start: 8 * 60 + 30,
-            end: 14 * 60 + 10,
-            until: "14:10",
-            subject: "Специальность",
-            teacher: "Рашпилевская",
-            isDance: true
-          },
-          {
-            start: 14 * 60 + 15,
-            end: 14 * 60 + 45,
-            until: "14:45",
-            subject: "Закачка тела и колен",
-            teacher: "После занятий",
-            isDance: true
-          }
+          { start: 8 * 60 + 30, end: 14 * 60 + 10, until: "14:10", subject: "Специальность", teacher: "ул. Рашпилевская, 64", isDance: true },
+          { start: 14 * 60 + 15, end: 14 * 60 + 45, until: "14:45", subject: "Закачка", teacher: "Тело и колени", isDance: true }
         ]
       }
     };
 
     const reminders = [
-      {
-        startDate: "2026-12-17",
-        endDate: "2026-12-17",
-        star: true,
-        date: "17.12 · 10:30",
-        title: "Народный 3НХ (упор)",
-        note: "Отслеживать народный 3 курса"
-      },
-      {
-        startDate: "2026-12-18",
-        endDate: "2026-12-18",
-        date: "18.12",
-        title: "Концерт с «Полянкой»",
-        note: "Площадка уточняется; при костюмах — заезд на Рашпилевскую пораньше"
-      },
-      {
-        startDate: "2026-12-19",
-        endDate: "2026-12-19",
-        date: "19.12 · 10:30",
-        title: "Экзамен по классике (1НХ)",
-        note: "Класс 1НХ · Рашпилевская"
-      },
-      {
-        startDate: "2026-12-23",
-        endDate: "2026-12-23",
-        star: true,
-        date: "23.12 · 09:30 / 15:00",
-        title: "Народный: 1НХ + 2НХ",
-        note: "В 09:30 свой экзамен 1НХ, в 15:00 народный 2НХ"
-      },
-      {
-        startDate: "2026-12-25",
-        endDate: "2026-12-26",
-        date: "25–26.12",
-        title: "Показ «Сказки» (3 курс)",
-        note: "При участии — костюмы и ранний приезд через Рашпилевскую"
-      }
+      { startDate: "2026-12-17", endDate: "2026-12-17", star: true, date: "17.12 10:30", title: "Народный 3НХ", sub: "Упор на 3 курс", detail: "Отслеживаем народный 3 курса (ул. Рашпилевская, 64)." },
+      { startDate: "2026-12-18", endDate: "2026-12-18", date: "18.12", title: "Концерт «Полянка»", sub: "Костюмы → раньше на Рашпу", detail: "Площадка уточняется; при участии с костюмами — заезд на Рашпилевскую, 64 пораньше." },
+      { startDate: "2026-12-19", endDate: "2026-12-19", date: "19.12 10:30", title: "Экзамен классика 1НХ", sub: "Мой экзамен", detail: "Экзамен по классическому танцу (1НХ, ул. Рашпилевская, 64)." },
+      { startDate: "2026-12-23", endDate: "2026-12-23", star: true, date: "23.12 09:30/15:00", title: "Народный 1НХ + 2НХ", sub: "Экзамен + народный 2 курса", detail: "В 09:30 экзамен по народному (1НХ), в 15:00 — народный 2НХ (упор на старшие курсы)." },
+      { startDate: "2026-12-25", endDate: "2026-12-26", date: "25–26.12", title: "Показ «Сказки» 3к", sub: "Костюмы при участии", detail: "Показ «Сказки» 3 курса; при выступлении с костюмами — ранний заезд через Рашпилевскую, 64." }
     ];
 
     function formatTime(totalMinutes) {
@@ -422,6 +429,13 @@
       const hh = String(Math.floor(m / 60)).padStart(2, "0");
       const mm = String(m % 60).padStart(2, "0");
       return `${hh}:${mm}`;
+    }
+
+    function formatSpan(mins) {
+      if (mins < 60) return `${mins} мин`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m ? `${h}ч ${m}м` : `${h}ч`;
     }
 
     function getDateKey(d) {
@@ -438,53 +452,26 @@
       return Math.round((b - a) / 86400000);
     }
 
-    function buildDayPlan(dayData, targetDate, isToday, curMin) {
+    function buildEveningNote(dayData, targetDate, isToday, curMin) {
       const items = (dayData && dayData.items) ? dayData.items : [];
       const hasDance = items.some(i => i.isDance);
-      const hasConcert = items.some(i => i.isConcert);
       const totalMins = items.reduce((acc, i) => acc + (i.end - i.start), 0);
       const lastEnd = items.length ? items[items.length - 1].end : 0;
-      const dayIdx = targetDate.getDay();
 
       const tom = new Date(targetDate);
       tom.setDate(tom.getDate() + 1);
-      const tomKey = getDateKey(tom);
-      const bigTomorrow = reminders.find(r => r.startDate === tomKey);
+      const bigTom = reminders.find(r => r.startDate === getDateKey(tom));
 
-      let restPlan = "";
-      let bag = "";
-
-      if (bigTomorrow) {
-        restPlan = `Вечером без перегруза: завтра «${bigTomorrow.title}». Собери форму/костюмы с вечера и ляг пораньше.`;
-      } else if (hasDance && totalMins >= 240) {
-        restPlan = "Тяжёлый танцевальный день: после зала — горячий душ, раскатка мячиком/перкуссионником, изотоник и плотный ужин. Смену лучше не брать.";
-      } else if (hasDance) {
-        restPlan = "После репетиции — размять ноги, восполнить воду и спокойно закрыть бытовые дела; если есть силы, можно взять короткую вечернюю смену.";
-      } else if (items.length && lastEnd <= 15 * 60 + 30) {
-        restPlan = "Пары заканчиваются днём: хорошее окно для вечерней смены в доставке (на самокате без старта) или закрытия дел по учёбе.";
-      } else if (!items.length) {
-        restPlan = dayIdx === 0
-          ? "Свободное окно: можно выйти на дневную/вечернюю смену и подготовить вещи на неделю."
-          : "Пар пока нет: выспись, разбери рюкзак и проверь расписание на завтра вечером.";
-      } else {
-        restPlan = "После пар — перекус, 30–40 минут отдыха и спокойная подготовка на завтра.";
-      }
-
-      if (hasConcert) {
-        bag = "Рюкзак: костюмы (через Рашпилевскую пораньше), обувь, повязка, вода и перекус.";
-      } else if (hasDance) {
-        bag = "Рюкзак: форма/футболки, обувь, повязка, мячик/перкуссионник, вода и перекус.";
-      } else if (items.length >= 3) {
-        bag = "Рюкзак: контейнер с едой, вода/Нарзан, тетради и зарядка.";
-      } else if (items.length > 0) {
-        bag = "Рюкзак: вода, перекус и базовые тетради.";
-      }
+      let note = "Спокойный вечер и подготовка на завтра.";
+      if (bigTom) note = `Вечер перед «${bigTom.title}»: подготовь форму/костюмы заранее и лечь пораньше.`;
+      else if (hasDance && totalMins >= 240) note = "Насыщенный танцевальный день: восстановление (душ, раскатка мячиком/перкуссионником, изотоник, ужин), без лишнего перегруза сменами.";
+      else if (items.length && lastEnd <= 15 * 60 + 30) note = "Пары заканчиваются днём: можно взять вечернюю смену в доставке или закрыть дела по учёбе.";
+      else if (!items.length) note = "Свободный день: можно выйти на смену или закрыть текущие задачи.";
 
       if (isToday && items.length && curMin >= lastEnd) {
-        restPlan = "Учёба/зал на сегодня закрыты → " + restPlan.charAt(0).toLowerCase() + restPlan.slice(1);
+        note = "Занятия на сегодня завершены — " + note.charAt(0).toLowerCase() + note.slice(1);
       }
-
-      return { restPlan, bag };
+      return note;
     }
 
     const days = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
@@ -497,7 +484,7 @@
       if (isTomorrow) targetDate.setDate(targetDate.getDate() + 1);
 
       const dayIdx = targetDate.getDay();
-      const dateStr = targetDate.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      const dateStr = targetDate.toLocaleDateString("ru-RU", { day: "numeric", month: "short" }).replace(".", "");
       const dayData = schedule[dayIdx] || null;
 
       const firstLocKey = dayData && dayData.items.length
@@ -519,109 +506,68 @@
       const lessonsList = document.getElementById("lessonsList");
 
       if (!dayData || !dayData.items.length) {
-        liveMain.textContent = "Пар не записано";
-        liveSub.textContent = "Скинь расписание на этот день";
-        lessonsList.innerHTML = `<div class="item"><div class="item-sub">Пока пусто</div></div>`;
+        liveMain.textContent = "Записей нет";
+        liveSub.textContent = "Ждём расписание";
+        lessonsList.innerHTML = `<div class="item"><div class="item-sub">Пусто</div></div>`;
       } else {
         const items = dayData.items;
         const firstStart = items[0].start;
         const travelMin = dayRoute ? dayRoute.travelMin : 90;
         const leaveMin = firstStart - travelMin;
         const leaveStr = formatTime(leaveMin);
+        const trText = isFullView ? dayRoute.fullTransport : dayRoute.transport;
 
         if (isTomorrow && dayRoute) {
           routeBar.style.display = "flex";
           routeBar.href = dayRoute.mapUrl;
-          routeText.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
-          liveMain.textContent = `1-е: ${items[0].subject} (до ${items[0].until})`;
-          liveSub.textContent = `${items[0].teacher}${items[0].room ? ` · к. ${items[0].room}` : ""}`;
+          routeText.textContent = `🚌 Выход ${leaveStr} · ${trText}`;
+          liveMain.textContent = `${items[0].subject} до ${items[0].until}`;
+          liveSub.textContent = isFullView
+            ? `${items[0].teacher}${items[0].room ? ` · к. ${items[0].room}` : ""}`
+            : (items[0].room ? `к. ${items[0].room}` : "");
         } else {
           if (curMin < leaveMin && dayRoute) {
             routeBar.style.display = "flex";
             routeBar.href = dayRoute.mapUrl;
-            routeText.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
+            routeText.textContent = `🚌 Выход ${leaveStr} · ${trText}`;
           }
 
           const currentItem = items.find(i => curMin >= i.start && curMin < i.end) || null;
           const nextItem = items.find(i => curMin < i.start) || null;
 
           if (currentItem) {
-            const leftMin = currentItem.end - curMin;
             liveMain.textContent = `Идёт: ${currentItem.subject}`;
-            liveSub.textContent = `Осталось ${leftMin} мин · до ${currentItem.until}`;
+            liveSub.textContent = `Осталось ${formatSpan(currentItem.end - curMin)} · до ${currentItem.until}`;
           } else if (nextItem) {
-            const waitMin = nextItem.start - curMin;
             liveMain.textContent = `Дальше: ${nextItem.subject}`;
-            liveSub.textContent = `Через ${waitMin} мин · до ${nextItem.until}`;
+            liveSub.textContent = `Через ${formatSpan(nextItem.start - curMin)} · до ${nextItem.until}`;
           } else {
-            liveMain.textContent = "Занятия закончились";
-            liveSub.textContent = "Смотри план на остаток дня справа";
+            liveMain.textContent = "На сегодня всё";
+            liveSub.textContent = "См. важное справа";
           }
         }
 
         lessonsList.innerHTML = items.map(i => {
           const isPast = !isTomorrow && curMin >= i.end;
+          const subLine = isFullView
+            ? `${i.teacher}${i.room ? ` · к. ${i.room}` : ""}`
+            : (i.room ? `к. ${i.room}` : "");
           return `
             <div class="item ${isPast ? "past" : ""}">
               <div class="item-line">${i.subject} · до ${i.until}</div>
-              <div class="item-sub">${i.teacher}${i.room ? ` · к. ${i.room}` : ""}</div>
+              ${subLine ? `<div class="item-sub">${subLine}</div>` : ""}
               ${i.badge ? `<div class="badge">${i.badge}</div>` : ""}
             </div>
           `;
         }).join("");
       }
 
-      const { restPlan, bag } = buildDayPlan(dayData, targetDate, !isTomorrow, curMin);
-      const sideBlocks = [
-        `
-          <div class="side-block">
-            <div class="side-head">Остаток дня и нагрузка</div>
-            <div class="side-text">${restPlan}</div>
-            ${bag ? `<div class="bag-tag">${bag}</div>` : ""}
-          </div>
-        `
-      ];
-
       const todayKey = getDateKey(targetDate);
       const activeReminders = reminders.filter(r => r.endDate >= todayKey);
+      const sideBlocks = [];
 
       activeReminders.forEach(r => {
         const dLeft = diffDays(targetDate, r.startDate);
-        let tag = "";
-        if (dLeft <= 0) tag = "Сегодня";
-        else if (dLeft === 1) tag = "Завтра";
-        else tag = `Через ${dLeft} дн.`;
-
+        const tag = dLeft <= 0 ? "Сегодня" : dLeft === 1 ? "Завтра" : `${dLeft}д`;
         sideBlocks.push(`
-          <div class="side-block">
-            <div class="side-top">
-              <div class="side-head ${r.star ? "focus-star" : ""}">${r.date} · ${r.title}</div>
-              <div class="days-left">${tag}</div>
-            </div>
-            <div class="side-text">${r.note}</div>
-          </div>
-        `);
-      });
-
-      document.getElementById("sideList").innerHTML = sideBlocks.join("");
-    }
-
-    const btnToday = document.getElementById("btnToday");
-    const btnTomorrow = document.getElementById("btnTomorrow");
-
-    btnToday.addEventListener("click", () => {
-      btnToday.classList.add("active");
-      btnTomorrow.classList.remove("active");
-      renderView("today");
-    });
-
-    btnTomorrow.addEventListener("click", () => {
-      btnTomorrow.classList.add("active");
-      btnToday.classList.remove("active");
-      renderView("tomorrow");
-    });
-
-    renderView("today");
-  </script>
-</body>
-</html>
+          <div clas
