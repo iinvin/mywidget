@@ -3,495 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Расписание · 1Нх-9</title>
+  <title>1Нх-9</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background: #121417;
-      color: #f3f5f7;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 6px;
-    }
-    .card {
-      background: #1c2026;
-      border: 1px solid #2b313a;
-      border-radius: 14px;
-      padding: 8px 9px;
-    }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      padding-right: 26px;
-    }
-    .day-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
+    body { background: #121417; color: #f3f5f7; font-family: sans-serif; padding: 6px; }
+    .card { background: #1c2026; border: 1px solid #2b313a; border-radius: 14px; padding: 8px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; padding-right: 24px; }
     .day { font-size: 14px; font-weight: 700; }
     .meta { font-size: 9.5px; color: #9aa4b2; }
-    .switcher {
-      display: inline-flex;
-      background: #14171c;
-      border: 1px solid #2b313a;
-      border-radius: 8px;
-      padding: 2px;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-    .switch-btn {
-      border: none;
-      background: transparent;
-      color: #9aa4b2;
-      font-size: 9.5px;
-      font-weight: 600;
-      padding: 3px 6px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .switch-btn.active {
-      background: #2b3442;
-      color: #ffffff;
-    }
-    .route-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 9.5px;
-      color: #8ce99a;
-      background: rgba(64, 192, 87, 0.12);
-      border: 1px solid rgba(64, 192, 87, 0.28);
-      border-radius: 8px;
-      padding: 4px 7px;
-      margin-bottom: 6px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    .route-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .map-pill {
-      font-size: 8.5px;
-      font-weight: 700;
-      color: #121417;
-      background: #8ce99a;
-      padding: 1px 5px;
-      border-radius: 5px;
-      flex-shrink: 0;
-    }
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      align-items: start;
-    }
-    .pane {
-      background: #232933;
-      border: 1px solid #303846;
-      border-radius: 10px;
-      padding: 6px;
-      min-width: 0;
-    }
-    .pane-title {
-      font-size: 8.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #7cc4fa;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .live-box {
-      background: #1a1f27;
-      border-radius: 7px;
-      padding: 4px 6px;
-      margin-bottom: 5px;
-      border-left: 2.5px solid #7cc4fa;
-    }
-    .live-main {
-      font-size: 10px;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-    .live-sub {
-      font-size: 9px;
-      color: #b4becb;
-      margin-top: 1px;
-    }
-    .item {
-      padding: 3.5px 0;
-      border-top: 1px solid #2d3542;
-    }
-    .item:first-child { border-top: none; padding-top: 0; }
-    .item.past { opacity: 0.42; text-decoration: line-through; }
-    .item-line {
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.2;
-      color: #f3f5f7;
-    }
-    .item-sub {
-      font-size: 9px;
-      color: #9aa4b2;
-      margin-top: 1px;
-    }
-    .badge {
-      display: inline-block;
-      margin-top: 2px;
-      padding: 1px 4px;
-      border-radius: 5px;
-      background: rgba(250, 176, 5, 0.16);
-      color: #ffd43b;
-      font-size: 8.5px;
-      font-weight: 600;
-      line-height: 1.15;
-    }
-    .side-block {
-      padding: 3px 0;
-      border-top: 1px solid #2d3542;
-    }
-    .side-block:first-child { border-top: none; padding-top: 0; }
-    .side-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 4px;
-    }
-    .side-head {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #e6ecf5;
-      line-height: 1.15;
-    }
-    .side-head.star { color: #ffd43b; }
-    .days-left {
-      font-size: 8.5px;
-      font-weight: 700;
-      color: #7cc4fa;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .side-mini {
-      font-size: 8.5px;
-      color: #aeb8c6;
-      line-height: 1.15;
-      margin-top: 1px;
-    }
+    .sw { display: inline-flex; background: #14171c; border: 1px solid #2b313a; border-radius: 8px; padding: 2px; gap: 2px; }
+    .btn { border: none; background: transparent; color: #9aa4b2; font-size: 9.5px; font-weight: 600; padding: 3px 6px; border-radius: 6px; }
+    .btn.on { background: #2b3442; color: #fff; }
+    .map { display: block; font-size: 9.5px; color: #8ce99a; background: rgba(64,192,87,0.12); border: 1px solid rgba(64,192,87,0.28); border-radius: 8px; padding: 4px 7px; margin-bottom: 6px; text-decoration: none; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: start; }
+    .box { background: #232933; border: 1px solid #303846; border-radius: 10px; padding: 6px; }
+    .ttl { font-size: 8.5px; text-transform: uppercase; color: #7cc4fa; font-weight: 700; margin-bottom: 4px; }
+    .now { background: #1a1f27; border-left: 2.5px solid #7cc4fa; border-radius: 6px; padding: 4px 6px; margin-bottom: 5px; font-size: 10px; }
+    .row { padding: 3.5px 0; border-top: 1px solid #2d3542; font-size: 9.5px; line-height: 1.2; }
+    .row:first-child { border-top: none; padding-top: 0; }
+    .sub { font-size: 8.5px; color: #9aa4b2; margin-top: 1px; }
+    .star { color: #ffd43b; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="top">
-      <div class="day-wrap">
-        <div class="day" id="dayName">Воскресенье</div>
-        <div class="meta" id="metaText">1Нх-9</div>
+      <div>
+        <span class="day" id="dName">День</span>
+        <span class="meta" id="dMeta">1Нх-9</span>
       </div>
-      <div class="switcher">
-        <button class="switch-btn active" id="btnToday" type="button">Сегодня</button>
-        <button class="switch-btn" id="btnTomorrow" type="button">Завтра</button>
+      <div class="sw">
+        <button class="btn on" id="bToday" type="button">Сегодня</button>
+        <button class="btn" id="bTom" type="button">Завтра</button>
       </div>
     </div>
-
-    <a class="route-bar" id="routeBar" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
-      <span class="route-text" id="routeText"></span>
-      <span class="map-pill">Я.Карты ↗</span>
-    </a>
-
-    <div class="split">
-      <div class="pane">
-        <div class="pane-title">Пары и зал</div>
-        <div class="live-box">
-          <div class="live-main" id="liveMain">Загрузка...</div>
-          <div class="live-sub" id="liveSub"></div>
-        </div>
-        <div id="lessonsList"></div>
+    <a class="map" id="mapLink" href="#" target="_blank" style="display:none;"></a>
+    <div class="grid">
+      <div class="box">
+        <div class="ttl">Пары и зал</div>
+        <div class="now" id="nowBox">Загрузка...</div>
+        <div id="leftList"></div>
       </div>
-
-      <div class="pane">
-        <div class="pane-title">Важное</div>
-        <div id="sideList"></div>
+      <div class="box">
+        <div class="ttl">Важное</div>
+        <div id="rightList"></div>
       </div>
     </div>
   </div>
-
   <script>
-    (function () {
-      var liveMain = document.getElementById("liveMain");
-      var liveSub = document.getElementById("liveSub");
+    var nowBox = document.getElementById("nowBox");
+    nowBox.innerHTML = "Старт...";
 
-      try {
-        var routes = {
-          sormovskaya: {
-            place: "Сормовская, 5/1",
-            shortTr: "414 -> 14 тролл.",
-            travelMin: 90,
-            mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A1%D0%BE%D1%80%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%205%2F1"
-          },
-          stavropolskaya: {
-            place: "Ставропольская, 123Г",
-            shortTr: "414 -> 6 трамвай",
-            travelMin: 90,
-            mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%20123%D0%93"
-          },
-          rashpilevskaya: {
-            place: "ул. Рашпилевская, 64",
-            shortTr: "417 до конечной",
-            travelMin: 75,
-            mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%88%D0%BF%D0%B8%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2064"
-          },
-          chapaeva: {
-            place: "Чапаева",
-            shortTr: "417 до конечной",
-            travelMin: 75,
-            mapUrl: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A7%D0%B0%D0%BF%D0%B0%D0%B5%D0%B2%D0%B0"
-          }
-        };
+    var daysRu = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+    var dataByDay = {
+      0: {
+        place: "ул. Рашпилевская, 64",
+        leave: "13:15",
+        tr: "417 до конечной · Я.Карты",
+        url: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%88%D0%BF%D0%B8%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2064",
+        items: [{ s: 870, e: 990, t: "14:30-16:30", name: "КПТ 3к · Сказка", room: "Рашпилевская, 64" }]
+      },
+      1: {
+        place: "Сормовская, 5/1",
+        leave: "07:00",
+        tr: "414 -> 14 тролл. · Я.Карты",
+        url: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A1%D0%BE%D1%80%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%205%2F1",
+        items: [
+          { s: 510, e: 555, t: "08:30-09:15", name: "Разговоры о важном", room: "к. 15" },
+          { s: 565, e: 675, t: "09:25-11:15", name: "Информатика", room: "к. 24" },
+          { s: 685, e: 795, t: "11:25-13:15", name: "Информатика", room: "к. 24" },
+          { s: 805, e: 905, t: "13:25-15:05", name: "Математика", room: "к. 24" }
+        ]
+      }
+    };
 
-        function countDigits(str) {
-          var s = String(str || "");
-          var cnt = 0;
-          for (var k = 0; k < s.length; k++) {
-            var ch = s.charAt(k);
-            if (ch >= "0" && ch <= "9") cnt++;
-          }
-          return cnt;
+    var datesList = [
+      { d: "17.12 10:30", title: "Народный 3НХ", sub: "Упор 3 курс", star: true },
+      { d: "18.12", title: "Концерт Полянка", sub: "Костюмы -> Рашпа", star: false },
+      { d: "19.12 10:30", title: "Экзамен классика 1НХ", sub: "Мой экзамен", star: false },
+      { d: "23.12 09:30/15:00", title: "Народный 1НХ+2НХ", sub: "Экзамен + 2 курс", star: true },
+      { d: "25-26.12", title: "Показ Сказки 3к", sub: "Костюмы при участии", star: false }
+    ];
+
+    function show(isTom) {
+      var d = new Date();
+      if (isTom) d.setDate(d.getDate() + 1);
+      var idx = d.getDay();
+      var cur = d.getHours() * 60 + d.getMinutes();
+      var info = dataByDay[idx];
+
+      document.getElementById("dName").innerHTML = daysRu[idx];
+      document.getElementById("dMeta").innerHTML = info ? (" · " + info.place) : " · 1Нх-9";
+
+      var mapEl = document.getElementById("mapLink");
+      if (info && info.url) {
+        mapEl.style.display = "block";
+        mapEl.href = info.url;
+        mapEl.innerHTML = "Выход " + info.leave + " · " + info.tr;
+      } else {
+        mapEl.style.display = "none";
+      }
+
+      var leftHtml = "";
+      if (!info || !info.items.length) {
+        nowBox.innerHTML = "Записей нет";
+      } else {
+        var act = null, nxt = null, i;
+        for (i = 0; i < info.items.length; i++) {
+          if (!act && cur >= info.items[i].s && cur < info.items[i].e) act = info.items[i];
+          if (!nxt && cur < info.items[i].s) nxt = info.items[i];
+        }
+        if (isTom) {
+          nowBox.innerHTML = "1-е: " + info.items[0].name + " (" + info.items[0].t + ")";
+        } else if (act) {
+          nowBox.innerHTML = "Идёт: " + act.name + " · ост. " + (act.e - cur) + " мин";
+        } else if (nxt) {
+          nowBox.innerHTML = "Дальше: " + nxt.name + " · через " + (nxt.s - cur) + " мин";
+        } else {
+          nowBox.innerHTML = "На сегодня всё";
         }
 
-        function resolveLocation(dayLocation, item) {
-          if (item && item.room) {
-            var dLen = countDigits(item.room);
-            if (dLen === 3) return "stavropolskaya";
-            if (dLen === 2) return "sormovskaya";
-          }
-          if (item && item.location) return item.location;
-          if (item && item.isDance && !item.isConcert) return "rashpilevskaya";
-          return dayLocation;
+        for (i = 0; i < info.items.length; i++) {
+          var it = info.items[i];
+          var gone = !isTom && cur >= it.e;
+          leftHtml += '<div class="row" style="' + (gone ? "opacity:0.45;text-decoration:line-through;" : "") + '">';
+          leftHtml += "<b>" + it.name + "</b> · " + it.t;
+          leftHtml += '<div class="sub">' + it.room + "</div></div>";
         }
+      }
+      document.getElementById("leftList").innerHTML = leftHtml;
 
-        var schedule = {
-          0: {
-            location: "rashpilevskaya",
-            items: [
-              {
-                start: 14 * 60 + 30,
-                end: 16 * 60 + 30,
-                until: "16:30",
-                subject: "КПТ 3к · Сказка",
-                teacher: "Репетиция",
-                isDance: true
-              }
-            ]
-          },
-          1: {
-            location: "sormovskaya",
-            items: [
-              { start: 8 * 60 + 30, end: 9 * 60 + 15, until: "09:15", subject: "Разговоры о важном", teacher: "Бирюкова П.А.", room: "15" },
-              { start: 9 * 60 + 25, end: 11 * 60 + 15, until: "11:15", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
-              { start: 11 * 60 + 25, end: 13 * 60 + 15, until: "13:15", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
-              { start: 13 * 60 + 25, end: 15 * 60 + 5, until: "15:05", subject: "Математика", teacher: "Савина А.М.", room: "24" }
-            ]
-          },
-          5: {
-            location: "sormovskaya",
-            items: [
-              { start: 10 * 60 + 30, end: 12 * 60 + 10, until: "12:10", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
-              { start: 12 * 60 + 30, end: 14 * 60 + 10, until: "14:10", subject: "Информатика", teacher: "Дутова Е.И.", room: "24" },
-              {
-                start: 14 * 60 + 20,
-                end: 15 * 60 + 55,
-                until: "15:55",
-                subject: "Математика",
-                teacher: "Савина А.М.",
-                room: "32",
-                badge: "4к 15:30 · Рашпилевская, 64"
-              }
-            ]
-          },
-          6: {
-            location: "rashpilevskaya",
-            items: [
-              { start: 8 * 60 + 30, end: 14 * 60 + 10, until: "14:10", subject: "Специальность", teacher: "Рашпилевская, 64", isDance: true },
-              { start: 14 * 60 + 15, end: 14 * 60 + 45, until: "14:45", subject: "Закачка", teacher: "Тело и колени", isDance: true }
-            ]
-          }
-        };
+      var rightHtml = "";
+      for (var j = 0; j < datesList.length; j++) {
+        var r = datesList[j];
+        rightHtml += '<div class="row"><div class="' + (r.star ? "star" : "") + '">' + r.title + "</div>";
+        rightHtml += '<div class="sub">' + r.d + " · " + r.sub + "</div></div>";
+      }
+      document.getElementById("rightList").innerHTML = rightHtml;
+    }
 
-        var reminders = [
-          { startDate: "2026-12-17", endDate: "2026-12-17", star: true, date: "17.12 10:30", title: "Народный 3НХ", sub: "Упор 3 курс" },
-          { startDate: "2026-12-18", endDate: "2026-12-18", date: "18.12", title: "Концерт Полянка", sub: "Костюмы -> Рашпа" },
-          { startDate: "2026-12-19", endDate: "2026-12-19", date: "19.12 10:30", title: "Экзамен классика 1НХ", sub: "Мой экзамен" },
-          { startDate: "2026-12-23", endDate: "2026-12-23", star: true, date: "23.12 09:30/15:00", title: "Народный 1НХ+2НХ", sub: "Экзамен + 2 курс" },
-          { startDate: "2026-12-25", endDate: "2026-12-26", date: "25-26.12", title: "Показ Сказки 3к", sub: "Костюмы при участии" }
-        ];
-
-        var monthsShort = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
-        var days = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
-
-        function pad2(n) {
-          return n < 10 ? "0" + n : String(n);
-        }
-
-        function formatTime(totalMinutes) {
-          var m = ((totalMinutes % 1440) + 1440) % 1440;
-          return pad2(Math.floor(m / 60)) + ":" + pad2(m % 60);
-        }
-
-        function formatSpan(mins) {
-          if (mins < 60) return mins + " мин";
-          var h = Math.floor(mins / 60);
-          var m = mins % 60;
-          return m ? (h + "ч " + m + "м") : (h + "ч");
-        }
-
-        function getDateKey(d) {
-          return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-        }
-
-        function diffDays(fromDate, isoDateStr) {
-          var a = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
-          var parts = isoDateStr.split("-");
-          var b = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-          return Math.round((b - a) / 86400000);
-        }
-
-        function getEveningAdvice(dayData, targetDate, isToday, curMin) {
-          var items = (dayData && dayData.items) ? dayData.items : [];
-          var hasDance = false;
-          var totalMins = 0;
-          var i;
-          for (i = 0; i < items.length; i++) {
-            if (items[i].isDance) hasDance = true;
-            totalMins += (items[i].end - items[i].start);
-          }
-          var lastEnd = items.length ? items[items.length - 1].end : 0;
-
-          var tom = new Date(targetDate.getTime());
-          tom.setDate(tom.getDate() + 1);
-          var tomKey = getDateKey(tom);
-          var bigTom = null;
-          for (i = 0; i < reminders.length; i++) {
-            if (reminders[i].startDate === tomKey) {
-              bigTom = reminders[i];
-              break;
-            }
-          }
-
-          var text = "Спокойный вечер и подготовка на завтра.";
-          if (bigTom) {
-            text = "Вечер перед " + bigTom.title + ": подготовь вещи заранее и лечь пораньше.";
-          } else if (hasDance && totalMins >= 240) {
-            text = "Нагрузка в зале высокая: душ, мячик/перкуссионник, изотоник, ужин; смену лучше не брать.";
-          } else if (items.length && lastEnd <= 15 * 60 + 30) {
-            text = "Пары днём: можно взять вечернюю смену в доставке или закрыть дела.";
-          } else if (!items.length) {
-            text = "Свободное окно: можно выйти на смену или отдохнуть.";
-          }
-
-          if (isToday && items.length && curMin >= lastEnd) {
-            text = "На сегодня всё - " + text.charAt(0).toLowerCase() + text.slice(1);
-          }
-          return text;
-        }
-
-        var baseNow = new Date();
-        var curMin = baseNow.getHours() * 60 + baseNow.getMinutes();
-
-        function renderView(mode) {
-          var isTomorrow = mode === "tomorrow";
-          var targetDate = new Date(baseNow.getTime());
-          if (isTomorrow) {
-            targetDate.setDate(targetDate.getDate() + 1);
-          }
-
-          var dayIdx = targetDate.getDay();
-          var dateStr = targetDate.getDate() + " " + monthsShort[targetDate.getMonth()];
-          var dayData = schedule[dayIdx] || null;
-
-          var firstLocKey = (dayData && dayData.items && dayData.items.length)
-            ? resolveLocation(dayData.location, dayData.items[0])
-            : (dayData ? dayData.location : null);
-          var dayRoute = firstLocKey ? routes[firstLocKey] : null;
-
-          document.getElementById("dayName").innerHTML = days[dayIdx];
-          document.getElementById("metaText").innerHTML = dayRoute
-            ? (dateStr + " · " + dayRoute.place)
-            : (dateStr + " · 1Нх-9");
-
-          var routeBar = document.getElementById("routeBar");
-          var routeText = document.getElementById("routeText");
-          routeBar.style.display = "none";
-
-          var lessonsList = document.getElementById("lessonsList");
-          var idx;
-
-          if (!dayData || !dayData.items || !dayData.items.length) {
-            liveMain.innerHTML = "Пар не записано";
-            liveSub.innerHTML = "Скинь расписание на этот день";
-            lessonsList.innerHTML = '<div class="item"><div class="item-sub">Пока пусто</div></div>';
-          } else {
-            var items = dayData.items;
-            var firstStart = items[0].start;
-            var travelMin = dayRoute ? dayRoute.travelMin : 90;
-            var leaveMin = firstStart - travelMin;
-            var leaveStr = formatTime(leaveMin);
-
-            if (isTomorrow && dayRoute) {
-              routeBar.style.display = "flex";
-              routeBar.href = dayRoute.mapUrl;
-              routeText.innerHTML = "Выход " + leaveStr + " · " + dayRoute.shortTr;
-              liveMain.innerHTML = items[0].subject + " до " + items[0].until;
-              liveSub.innerHTML = items[0].room ? ("к. " + items[0].room) : items[0].teacher;
-            } else {
-              if (curMin < leaveMin && dayRoute) {
-                routeBar.style.display = "flex";
-                routeBar.href = dayRoute.mapUrl;
-                routeText.innerHTML = "Выход " + leaveStr + " · " + dayRoute.shortTr;
-              }
-
-              var currentItem = null;
-              var nextItem = null;
-              for (idx = 0; idx < items.length; idx++) {
-                if (!currentItem && curMin >= items[idx].start && curMin < items[idx].end) {
-                  currentItem = items[idx];
-                }
-                if (!nextItem && curMin < items[idx].start) {
-                  nextItem = items[idx];
-                }
-              }
-
-              if (currentItem) {
-                liveMain.innerHTML = "Идёт: " + currentItem.subject;
-                liveSub.innerHTML = "Осталось " + formatSpan(currentItem.end - curMin) + " · до " + currentItem.until;
-              } else if (nextItem) {
-                liveMain.innerHTML = "Дальше: " + nextItem.subject;
-                liveSub.innerHTML = "Через " + formatSpan(nextItem.start - curMin) + " · до " + nextItem.until;
-              } else {
-                liveMain.innerHTML = "На сегодня всё";
-                liveSub.innerHTML = "См. важное справа";
-              }
-            }
-
-            var htmlItems = "";
-            for (idx = 0; idx < items.length; idx++) {
-              var it = items[idx];
-              var isPast = !isTomorrow && curMin >= it.end;
-              var subLine = it.room ? ("к. " + it.room) : "";
-              htmlItems += '<div class="item' + (isPast ? " past" : "") + '">';
-              htmlItems += '<div class="item-line">' + it.subject + " · до " + it.until + "</div>";
-              if (subLine) {
-                htmlItems += '<div class="item-sub">' + subLine + "</div>";
-              }
-              if (it.badge) {
-                htmlItems += '<div class="badge">' + it.badge + "</div>";
-              }
-              htmlItems += "</div>";
-            }
-            
+    document.getElementById("bToday").onclick = function () {
+      document.getElementById("bToday").className = "btn on";
+      document.getElementById("bTom").className = "btn";
+      show(false);
+    };
+    document.getElementById("bTom").onclick = function () {
+      document.getElementById("bTom").className = "btn on";
+      document.getElementById("bToday").className = "btn";
+      show(true);
+    };
+    show(false);
+  </script>
+</body>
+</html>
