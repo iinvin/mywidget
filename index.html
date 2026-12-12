@@ -10,13 +10,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #121417;
       color: #f3f5f7;
-      padding: 10px;
+      padding: 8px;
     }
     .card {
       background: #1c2026;
       border: 1px solid #2b313a;
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
     .top {
       display: flex;
@@ -28,11 +28,11 @@
     .day-wrap {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
-    .day { font-size: 18px; font-weight: 700; }
-    .meta { font-size: 12px; color: #9aa4b2; }
+    .day { font-size: 16px; font-weight: 700; }
+    .meta { font-size: 11px; color: #9aa4b2; }
     .switcher {
       display: inline-flex;
       background: #14171c;
@@ -40,6 +40,7 @@
       border-radius: 10px;
       padding: 2px;
       gap: 2px;
+      flex-shrink: 0;
     }
     .switch-btn {
       border: none;
@@ -55,71 +56,102 @@
       background: #2b3442;
       color: #ffffff;
     }
-    .next-box {
-      background: #232933;
-      border: 1px solid #354152;
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-    }
-    .next-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #7cc4fa;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-    .next-main {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.3;
-    }
-    .next-sub {
-      font-size: 11.5px;
-      color: #b4becb;
-      margin-top: 3px;
-      line-height: 1.3;
-    }
     .route-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #8ce99a;
       background: rgba(64, 192, 87, 0.12);
       border: 1px solid rgba(64, 192, 87, 0.25);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       margin-bottom: 8px;
       font-weight: 500;
     }
-    .item {
-      display: flex;
-      gap: 10px;
-      padding: 6px 0;
-      border-top: 1px solid #262c35;
-      align-items: flex-start;
+    .split {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 8px;
+      align-items: start;
     }
-    .time {
-      min-width: 84px;
-      font-weight: 600;
+    .pane {
+      background: #232933;
+      border: 1px solid #303846;
+      border-radius: 12px;
+      padding: 8px 9px;
+    }
+    .pane-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       color: #7cc4fa;
-      font-size: 12px;
-      padding-top: 1px;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
-    .title { font-size: 13px; font-weight: 600; line-height: 1.25; }
-    .note { font-size: 11px; color: #9aa4b2; margin-top: 1px; }
-    .tag {
+    .live-box {
+      background: #1a1f27;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      border-left: 3px solid #7cc4fa;
+    }
+    .live-main {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .live-sub {
+      font-size: 10.5px;
+      color: #b4becb;
+      margin-top: 2px;
+    }
+    .item {
+      padding: 5px 0;
+      border-top: 1px solid #2d3542;
+    }
+    .item:first-child { border-top: none; padding-top: 0; }
+    .item-line {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #f3f5f7;
+    }
+    .item-sub {
+      font-size: 10.5px;
+      color: #9aa4b2;
+      margin-top: 1px;
+    }
+    .badge {
       display: inline-block;
       margin-top: 3px;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(250, 176, 5, 0.16);
       color: #ffd43b;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
+      line-height: 1.2;
+    }
+    .side-block {
+      padding: 5px 0;
+      border-top: 1px solid #2d3542;
+    }
+    .side-block:first-child { border-top: none; padding-top: 0; }
+    .side-head {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e6ecf5;
+    }
+    .side-head.focus-star {
+      color: #ffd43b;
+    }
+    .side-text {
+      font-size: 10.5px;
+      color: #b4becb;
+      margin-top: 2px;
+      line-height: 1.25;
     }
   </style>
 </head>
@@ -127,7 +159,7 @@
   <div class="card">
     <div class="top">
       <div class="day-wrap">
-        <div class="day" id="dayName">Пятница</div>
+        <div class="day" id="dayName">Воскресенье</div>
         <div class="meta" id="metaText">1Нх-9</div>
       </div>
       <div class="switcher">
@@ -136,96 +168,199 @@
       </div>
     </div>
 
-    <div class="next-box">
-      <div class="next-label" id="nextLabel">Дальше</div>
-      <div class="next-main" id="nextMain">Загрузка...</div>
-      <div class="next-sub" id="nextSub"></div>
-    </div>
-
     <div class="route-bar" id="routeBar" style="display:none;"></div>
 
-    <div id="list"></div>
+    <div class="split">
+      <div class="pane">
+        <div class="pane-title">Пары и репетиции</div>
+        <div class="live-box">
+          <div class="live-main" id="liveMain">Загрузка...</div>
+          <div class="live-sub" id="liveSub"></div>
+        </div>
+        <div id="lessonsList"></div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-title">Напоминалка</div>
+        <div id="sideList"></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const TRAVEL_MINUTES = 90; // 1.5 часа на дорогу из Новой Адыгеи
-
     const routes = {
       sormovskaya: {
         place: "Сормовская, 5\\1",
-        transport: "414 маршрутка → 14 троллейбус"
+        transport: "414 маршрутка → 14 троллейбус",
+        travelMin: 90
       },
       stavropolskaya: {
         place: "Ставропольская, 123Г",
-        transport: "414 маршрутка → 6 трамвай"
+        transport: "414 маршрутка → 6 трамвай",
+        travelMin: 90
       },
       rashpilevskaya: {
         place: "Рашпилевская",
-        transport: "417 маршрутка до конечной → пешком"
+        transport: "417 маршрутка до конечной → пешком",
+        travelMin: 75
       },
       chapaeva: {
         place: "Чапаева",
-        transport: "417 маршрутка до конечной → пешком"
+        transport: "417 маршрутка до конечной → пешком",
+        travelMin: 75
       }
     };
 
-    // Всё, что связано с танцами (кроме концертов), по умолчанию на Рашпилевской
+    // Кабинеты важнее всего: 2 цифры = Сормовская, 3 цифры = Ставропольская.
+    // Танцы (кроме концертов) по умолчанию на Рашпилевской.
     function resolveLocation(dayLocation, item) {
+      if (item && item.room) {
+        const digits = String(item.room).replace(/\D/g, "");
+        if (digits.length === 3) return "stavropolskaya";
+        if (digits.length === 2) return "sormovskaya";
+      }
       if (item && item.location) return item.location;
       if (item && item.isDance && !item.isConcert) return "rashpilevskaya";
       return dayLocation;
     }
 
     const schedule = {
+      0: { // Воскресенье (13.12)
+        location: "rashpilevskaya",
+        focus: "КПТ 3 курса («Сказка») в 14:30. Выезд на Рашпилевскую за 75 минут.",
+        items: [
+          {
+            start: 14 * 60 + 30,
+            end: 16 * 60 + 30,
+            until: "16:30",
+            subject: "КПТ 3 курса · Сказка",
+            teacher: "Репетиция · Рашпилевская",
+            isDance: true
+          }
+        ]
+      },
+      1: { // Понедельник (14.12)
+        location: "sormovskaya",
+        focus: "Кабинеты 15 и 24 — Сормовская. После пар можно планировать остаток дня.",
+        items: [
+          {
+            start: 8 * 60 + 30,
+            end: 9 * 60 + 15,
+            until: "09:15",
+            subject: "Разговоры о важном",
+            teacher: "Бирюкова П.А.",
+            room: "15"
+          },
+          {
+            start: 9 * 60 + 25,
+            end: 11 * 60 + 15,
+            until: "11:15",
+            subject: "Информатика",
+            teacher: "Дутова Е.И.",
+            room: "24"
+          },
+          {
+            start: 11 * 60 + 25,
+            end: 13 * 60 + 15,
+            until: "13:15",
+            subject: "Информатика",
+            teacher: "Дутова Е.И.",
+            room: "24"
+          },
+          {
+            start: 13 * 60 + 25,
+            end: 15 * 60 + 5,
+            until: "15:05",
+            subject: "Математика",
+            teacher: "Савина А.М.",
+            room: "24"
+          }
+        ]
+      },
       5: { // Пятница
         location: "sormovskaya",
+        focus: "После 15:00 возможен экзамен 4 курса на Рашпилевской.",
         items: [
           {
             start: 10 * 60 + 30,
             end: 12 * 60 + 10,
-            time: "10:30–12:10",
-            title: "1 пара (3–4 ур.) · ОДБ.05 Информатика",
-            note: "Дутова Е.И. · к. 24"
+            until: "12:10",
+            subject: "Информатика",
+            teacher: "Дутова Е.И.",
+            room: "24"
           },
           {
             start: 12 * 60 + 30,
             end: 14 * 60 + 10,
-            time: "12:30–14:10",
-            title: "2 пара (5–6 ур.) · ОДБ.05 Информатика",
-            note: "Дутова Е.И. · к. 24"
+            until: "14:10",
+            subject: "Информатика",
+            teacher: "Дутова Е.И.",
+            room: "24"
           },
           {
             start: 14 * 60 + 20,
             end: 15 * 60 + 55,
-            time: "14:20–15:55",
-            title: "3 пара (7–8 ур.) · ОДП.03 Математика",
-            note: "Савина А.М. · к. 32",
+            until: "15:55",
+            subject: "Математика",
+            teacher: "Савина А.М.",
+            room: "32",
             badge: "Ориентировочно экзамен 4 курса в 15:30 на Рашпилевской"
           }
         ]
       },
       6: { // Суббота
         location: "rashpilevskaya",
+        focus: "Специальность на Рашпилевской + закачка в конце (14:15–14:45).",
         items: [
           {
             start: 8 * 60 + 30,
             end: 14 * 60 + 10,
-            time: "08:30–14:10",
-            title: "День специальности",
-            note: "Рашпилевская",
+            until: "14:10",
+            subject: "Специальность",
+            teacher: "Рашпилевская",
             isDance: true
           },
           {
             start: 14 * 60 + 15,
             end: 14 * 60 + 45,
-            time: "14:15–14:45",
-            title: "Закачка тела и колен",
-            note: "30 минут после занятий",
+            until: "14:45",
+            subject: "Закачка тела и колен",
+            teacher: "После занятий",
             isDance: true
           }
         ]
       }
     };
+
+    const reminders = [
+      {
+        star: true,
+        date: "17.12 · 10:30",
+        title: "Народный 3НХ (упор)",
+        note: "Отслеживать народный 3 курса"
+      },
+      {
+        date: "18.12",
+        title: "Концерт с «Полянкой»",
+        note: "Площадка уточняется; при костюмах — заезд на Рашпилевскую пораньше"
+      },
+      {
+        date: "19.12 · 10:30",
+        title: "Экзамен по классике (1НХ)",
+        note: "Класс 1НХ · Рашпилевская"
+      },
+      {
+        star: true,
+        date: "23.12 · 09:30 / 15:00",
+        title: "Народный: экзамен 1НХ + 2НХ",
+        note: "В 09:30 свой экзамен 1НХ, в 15:00 народный 2НХ"
+      },
+      {
+        date: "25–26.12",
+        title: "Показ «Сказки» (3 курс)",
+        note: "При участии — костюмы и ранний приезд через Рашпилевскую"
+      }
+    ];
 
     function formatTime(totalMinutes) {
       const m = ((totalMinutes % 1440) + 1440) % 1440;
@@ -244,10 +379,9 @@
       if (isTomorrow) targetDate.setDate(targetDate.getDate() + 1);
 
       const dayIdx = targetDate.getDay();
-      const nextDayIdx = (dayIdx + 1) % 7;
       const dateStr = targetDate.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
-
       const dayData = schedule[dayIdx] || null;
+
       const firstLocKey = dayData && dayData.items.length
         ? resolveLocation(dayData.location, dayData.items[0])
         : (dayData ? dayData.location : null);
@@ -261,89 +395,76 @@
       const routeBar = document.getElementById("routeBar");
       routeBar.style.display = "none";
 
+      const liveMain = document.getElementById("liveMain");
+      const liveSub = document.getElementById("liveSub");
+      const lessonsList = document.getElementById("lessonsList");
+
       if (!dayData || !dayData.items.length) {
-        document.getElementById("nextLabel").textContent = isTomorrow ? "Завтра" : "Дальше";
-        document.getElementById("nextMain").textContent = "Расписание на этот день пока не добавлено";
-        const afterData = schedule[nextDayIdx];
-        if (afterData && afterData.items.length) {
-          const afterLoc = resolveLocation(afterData.location, afterData.items[0]);
-          const afterRoute = routes[afterLoc];
-          const afterLeave = formatTime(afterData.items[0].start - TRAVEL_MINUTES);
-          document.getElementById("nextSub").textContent =
-            `${days[nextDayIdx]}: выход в ${afterLeave} · ${afterRoute.transport}`;
-        } else {
-          document.getElementById("nextSub").textContent = "Скинь расписание, чтобы заполнить день";
-        }
-        document.getElementById("list").innerHTML =
-          `<div class="item"><div class="time">—</div><div class="title">Нет записей на этот день</div></div>`;
-        return;
-      }
-
-      const items = dayData.items;
-      const firstStart = items[0].start;
-      const leaveMin = firstStart - TRAVEL_MINUTES;
-      const leaveStr = formatTime(leaveMin);
-
-      if (isTomorrow) {
-        if (dayRoute) {
-          routeBar.style.display = "flex";
-          routeBar.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
-        }
-        document.getElementById("nextLabel").textContent = "План на завтра";
-        document.getElementById("nextMain").textContent = `Выход в ${leaveStr} → ${items[0].time} — ${items[0].title}`;
-        document.getElementById("nextSub").textContent = dayRoute
-          ? `${dayRoute.transport} · ${items[0].note || ""}`
-          : (items[0].note || "");
+        liveMain.textContent = "Пар не записано";
+        liveSub.textContent = "Скинь расписание на этот день";
+        lessonsList.innerHTML = `<div class="item"><div class="item-sub">Пока пусто</div></div>`;
       } else {
-        if (curMin < leaveMin && dayRoute) {
+        const items = dayData.items;
+        const firstStart = items[0].start;
+        const travelMin = dayRoute ? dayRoute.travelMin : 90;
+        const leaveMin = firstStart - travelMin;
+        const leaveStr = formatTime(leaveMin);
+
+        if (isTomorrow && dayRoute) {
           routeBar.style.display = "flex";
           routeBar.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
-        }
-
-        const nextItem = items.find(i => curMin < i.end) || null;
-
-        if (!nextItem) {
-          document.getElementById("nextLabel").textContent = "На сегодня всё";
-          document.getElementById("nextMain").textContent = "Занятия закончились";
-          const tomData = schedule[nextDayIdx];
-          if (tomData && tomData.items.length) {
-            const tomLoc = resolveLocation(tomData.location, tomData.items[0]);
-            const tomRoute = routes[tomLoc];
-            const tomLeave = formatTime(tomData.items[0].start - TRAVEL_MINUTES);
-            document.getElementById("nextSub").textContent =
-              `Завтра (${days[nextDayIdx]}): выход в ${tomLeave} (${tomRoute.transport})`;
-          } else {
-            document.getElementById("nextSub").textContent = "Можно отдыхать";
-          }
-        } else if (curMin < firstStart) {
-          const prefix = curMin < leaveMin ? `Выход в ${leaveStr} → ` : "";
-          document.getElementById("nextLabel").textContent =
-            curMin < leaveMin ? "Дальше · Дорога и 1-я пара" : "Дальше · Ближайшая пара";
-          document.getElementById("nextMain").textContent = `${prefix}${nextItem.time} — ${nextItem.title}`;
-          document.getElementById("nextSub").textContent =
-            curMin < leaveMin && dayRoute
-              ? `${dayRoute.transport} · ${nextItem.note || ""}`
-              : (nextItem.note || "");
+          liveMain.textContent = `1-е: ${items[0].subject} (до ${items[0].until})`;
+          liveSub.textContent = `${items[0].teacher}${items[0].room ? ` · к. ${items[0].room}` : ""}`;
         } else {
-          const isNow = curMin >= nextItem.start && curMin < nextItem.end;
-          document.getElementById("nextLabel").textContent = isNow ? "Дальше · Сейчас идёт" : "Дальше · Следующее";
-          document.getElementById("nextMain").textContent = `${nextItem.time} — ${nextItem.title}`;
-          document.getElementById("nextSub").textContent = nextItem.badge
-            ? `${nextItem.note} · ${nextItem.badge}`
-            : (nextItem.note || "");
+          if (curMin < leaveMin && dayRoute) {
+            routeBar.style.display = "flex";
+            routeBar.textContent = `🚌 Выход в ${leaveStr} · ${dayRoute.transport}`;
+          }
+
+          const currentItem = items.find(i => curMin >= i.start && curMin < i.end) || null;
+          const nextItem = items.find(i => curMin < i.start) || null;
+
+          if (currentItem) {
+            const leftMin = currentItem.end - curMin;
+            liveMain.textContent = `Идёт: ${currentItem.subject}`;
+            liveSub.textContent = `Осталось ${leftMin} мин · до ${currentItem.until}`;
+          } else if (nextItem) {
+            const waitMin = nextItem.start - curMin;
+            liveMain.textContent = `Дальше: ${nextItem.subject}`;
+            liveSub.textContent = `Через ${waitMin} мин · до ${nextItem.until}`;
+          } else {
+            liveMain.textContent = "Занятия закончились";
+            liveSub.textContent = "На сегодня по списку всё";
+          }
         }
+
+        lessonsList.innerHTML = items.map(i => `
+          <div class="item">
+            <div class="item-line">${i.subject} · до ${i.until}</div>
+            <div class="item-sub">${i.teacher}${i.room ? ` · к. ${i.room}` : ""}</div>
+            ${i.badge ? `<div class="badge">${i.badge}</div>` : ""}
+          </div>
+        `).join("");
       }
 
-      document.getElementById("list").innerHTML = items.map(i => `
-        <div class="item">
-          <div class="time">${i.time}</div>
-          <div>
-            <div class="title">${i.title}</div>
-            ${i.note ? `<div class="note">${i.note}</div>` : ""}
-            ${i.badge ? `<div class="tag">${i.badge}</div>` : ""}
+      const sideBlocks = [];
+      if (dayData && dayData.focus) {
+        sideBlocks.push(`
+          <div class="side-block">
+            <div class="side-head">Фокус дня</div>
+            <div class="side-text">${dayData.focus}</div>
           </div>
-        </div>
-      `).join("");
+        `);
+      }
+      reminders.forEach(r => {
+        sideBlocks.push(`
+          <div class="side-block">
+            <div class="side-head ${r.star ? "focus-star" : ""}">${r.date} · ${r.title}</div>
+            <div class="side-text">${r.note}</div>
+          </div>
+        `);
+      });
+      document.getElementById("sideList").innerHTML = sideBlocks.join("");
     }
 
     const btnToday = document.getElementById("btnToday");
