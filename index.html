@@ -262,8 +262,6 @@
       }
     };
 
-    // Кабинеты важнее всего: 2 цифры = Сормовская, 3 цифры = Ставропольская.
-    // Танцы (кроме концертов) по умолчанию на Рашпилевской.
     function resolveLocation(dayLocation, item) {
       if (item && item.room) {
         const digits = String(item.room).replace(/\D/g, "");
@@ -276,7 +274,7 @@
     }
 
     const schedule = {
-      0: { // Воскресенье (13.12)
+      0: {
         location: "rashpilevskaya",
         items: [
           {
@@ -289,7 +287,7 @@
           }
         ]
       },
-      1: { // Понедельник (14.12)
+      1: {
         location: "sormovskaya",
         items: [
           {
@@ -326,7 +324,7 @@
           }
         ]
       },
-      5: { // Пятница
+      5: {
         location: "sormovskaya",
         items: [
           {
@@ -356,7 +354,7 @@
           }
         ]
       },
-      6: { // Суббота
+      6: {
         location: "rashpilevskaya",
         items: [
           {
@@ -379,7 +377,6 @@
       }
     };
 
-    // Напоминалка: события с прошедшей датой скрываются автоматически
     const reminders = [
       {
         startDate: "2026-12-17",
@@ -441,7 +438,6 @@
       return Math.round((b - a) / 86400000);
     }
 
-    // Умный план на остаток дня и чек-лист сборов с учётом загрузки
     function buildDayPlan(dayData, targetDate, isToday, curMin) {
       const items = (dayData && dayData.items) ? dayData.items : [];
       const hasDance = items.some(i => i.isDance);
@@ -450,7 +446,6 @@
       const lastEnd = items.length ? items[items.length - 1].end : 0;
       const dayIdx = targetDate.getDay();
 
-      // Проверяем, не завтра ли экзамен или показ
       const tom = new Date(targetDate);
       tom.setDate(tom.getDate() + 1);
       const tomKey = getDateKey(tom);
@@ -576,7 +571,6 @@
         }).join("");
       }
 
-      // Правая колонка: план на остаток дня + актуальные напоминания (прошедшие скрываются)
       const { restPlan, bag } = buildDayPlan(dayData, targetDate, !isTomorrow, curMin);
       const sideBlocks = [
         `
@@ -618,4 +612,16 @@
     btnToday.addEventListener("click", () => {
       btnToday.classList.add("active");
       btnTomorrow.classList.remove("active");
-      renderView
+      renderView("today");
+    });
+
+    btnTomorrow.addEventListener("click", () => {
+      btnTomorrow.classList.add("active");
+      btnToday.classList.remove("active");
+      renderView("tomorrow");
+    });
+
+    renderView("today");
+  </script>
+</body>
+</html>
