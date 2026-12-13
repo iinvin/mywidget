@@ -1,11 +1,131 @@
 <!DOCTYPE html>
-<html>
-<body style="background:#121417;color:#fff;font-family:sans-serif;padding:8px;">
-  <div id="h">День</div>
-  <div id="b">Загрузка...</div>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Расписание · 1Нх-9</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #121417;
+      color: #f3f5f7;
+      font-family: sans-serif;
+      padding: 6px;
+    }
+    .card {
+      background: #1c2026;
+      border: 1px solid #2b313a;
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding-right: 24px;
+    }
+    .day { font-size: 14px; font-weight: 700; }
+    .meta { font-size: 9.5px; color: #9aa4b2; }
+    .sw {
+      display: inline-flex;
+      background: #14171c;
+      border: 1px solid #2b313a;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .btn {
+      border: none;
+      background: transparent;
+      color: #9aa4b2;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .btn.on { background: #2b3442; color: #fff; }
+    .map {
+      display: block;
+      font-size: 9.5px;
+      color: #8ce99a;
+      background: rgba(64,192,87,0.12);
+      border: 1px solid rgba(64,192,87,0.28);
+      border-radius: 8px;
+      padding: 4px 7px;
+      margin-bottom: 6px;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      align-items: start;
+    }
+    .box {
+      background: #232933;
+      border: 1px solid #303846;
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .ttl {
+      font-size: 8.5px;
+      text-transform: uppercase;
+      color: #7cc4fa;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .now {
+      background: #1a1f27;
+      border-left: 2.5px solid #7cc4fa;
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-bottom: 5px;
+      font-size: 10px;
+      line-height: 1.25;
+    }
+    .row {
+      padding: 3.5px 0;
+      border-top: 1px solid #2d3542;
+      font-size: 9.5px;
+      line-height: 1.2;
+    }
+    .row:first-child { border-top: none; padding-top: 0; }
+    .sub { font-size: 8.5px; color: #9aa4b2; margin-top: 1px; }
+    .star { color: #ffd43b; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <div>
+        <span class="day" id="dName">Воскресенье</span>
+        <span class="meta" id="dMeta">1Нх-9</span>
+      </div>
+      <div class="sw">
+        <button class="btn on" id="bToday" type="button">Сегодня</button>
+        <button class="btn" id="bTom" type="button">Завтра</button>
+      </div>
+    </div>
+    <a class="map" id="mapLink" href="#" target="_blank" style="display:none;"></a>
+    <div class="grid">
+      <div class="box">
+        <div class="ttl">Пары и зал</div>
+        <div class="now" id="nowBox">Загрузка...</div>
+        <div id="leftList"></div>
+      </div>
+      <div class="box">
+        <div class="ttl">Важное</div>
+        <div id="rightList"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    document.getElementById("h").innerHTML = "Воскресенье";
-    document.getElementById("b").innerHTML = "КПТ 3к · Сказка · 14:30";
-  </script>
-</body>
-</html>
+    var nowBox = document.getElementById("nowBox");
+    var daysRu = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+    var monthsRu = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+    var dataByDay = {
+      0
