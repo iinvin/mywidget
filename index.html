@@ -239,15 +239,15 @@
     }
 
     function show(isTom) {
-      var now = new Date();
-      var baseStamp = dayStamp(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate());
+      var mskNow = new Date(Date.now() + 3 * 3600000);
+      var baseStamp = dayStamp(mskNow.getUTCFullYear(), mskNow.getUTCMonth() + 1, mskNow.getUTCDate());
       var targetStamp = baseStamp + (isTom ? 1 : 0);
       var targetDate = new Date(targetStamp * 86400000);
 
       var idx = targetDate.getUTCDay();
       var dayNum = targetDate.getUTCDate();
       var monIdx = targetDate.getUTCMonth();
-      var cur = now.getUTCHours() * 60 + now.getUTCMinutes();
+      var cur = mskNow.getUTCHours() * 60 + mskNow.getUTCMinutes();
 
       var info = dataByDay[idx];
       var dtStr = dayNum + " " + monthsRu[monIdx];
