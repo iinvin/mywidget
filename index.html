@@ -92,8 +92,10 @@
       line-height: 1.2;
     }
     .row:first-child { border-top: none; padding-top: 0; }
+    .title-line { font-weight: 700; }
     .sub { font-size: 8.5px; color: #9aa4b2; margin-top: 1px; }
     .star { color: #ffd43b; font-weight: 700; }
+    .gone { opacity: 0.45; text-decoration: line-through; }
   </style>
 </head>
 <body>
@@ -123,7 +125,13 @@
   </div>
 
   <script>
+    var dNameEl = document.getElementById("dName");
+    var dMetaEl = document.getElementById("dMeta");
+    var mapEl = document.getElementById("mapLink");
     var nowBox = document.getElementById("nowBox");
+    var leftList = document.getElementById("leftList");
+    var rightList = document.getElementById("rightList");
+
     var daysRu = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
     var monthsRu = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
 
@@ -132,7 +140,7 @@
         place: "ул. Рашпилевская, 64",
         leave: "13:15",
         tr: "417 до конечной · Я.Карты",
-        url: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%88%D0%BF%D0%B8%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2064",
+        q: "Краснодар, ул. Рашпилевская 64",
         items: [
           { s: 870, e: 990, t: "14:30-16:30", name: "КПТ 3к · Сказка", room: "ул. Рашпилевская, 64" }
         ]
@@ -141,7 +149,7 @@
         place: "Сормовская, 5/1 -> Рашпа, 64",
         leave: "07:00",
         tr: "414 -> 14 тролл. · в 13:05 на Рашпу",
-        url: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A1%D0%BE%D1%80%D0%BC%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%205%2F1",
+        q: "Краснодар, Сормовская 5/1",
         items: [
           { s: 510, e: 555, t: "08:30-09:15", name: "Разговоры о важном", room: "к. 15 · Сормовская, 5/1" },
           { s: 565, e: 610, t: "09:25-10:10", name: "Информатика (2 ур.)", room: "к. 24 · Дутова Е.И." },
@@ -155,7 +163,7 @@
         place: "Чапаева, 85/1 -> Ставроп., 123Г",
         leave: "06:45",
         tr: "417 к 08:00 на Чапаева · Я.Карты",
-        url: "https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D1%83%D0%BB.%20%D0%A7%D0%B0%D0%BF%D0%B0%D0%B5%D0%B2%D0%B0%2085%2F1",
+        q: "Краснодар, ул. Чапаева 85/1",
         items: [
           { s: 510, e: 555, t: "08:30-09:15", name: "Классика / Народный (1 ур.)", room: "хор.зал 1 · Чапаева, 85/1 (быть к 08:00)" },
           { s: 565, e: 610, t: "09:25-10:10", name: "Классика / Народный (2 ур.)", room: "хор.зал 1 · Чапаева, 85/1" },
@@ -165,3 +173,149 @@
         ]
       },
       5: {
+        place: "Сормовская, 5/1",
+        leave: "09:00",
+        tr: "414 -> 14 тролл. · Я.Карты",
+        q: "Краснодар, Сормовская 5/1",
+        items: [
+          { s: 630, e: 730, t: "10:30-12:10", name: "Информатика", room: "к. 24" },
+          { s: 750, e: 850, t: "12:30-14:10", name: "Информатика", room: "к. 24" },
+          { s: 860, e: 955, t: "14:20-15:55", name: "Математика", room: "к. 32 · 4к 15:30 Рашпилевская, 64" }
+        ]
+      },
+      6: {
+        place: "ул. Рашпилевская, 64",
+        leave: "07:15",
+        tr: "417 до конечной · Я.Карты",
+        q: "Краснодар, ул. Рашпилевская 64",
+        items: [
+          { s: 510, e: 850, t: "08:30-14:10", name: "Специальность", room: "ул. Рашпилевская, 64" },
+          { s: 855, e: 885, t: "14:15-14:45", name: "Закачка", room: "Тело и колени" }
+        ]
+      }
+    };
+
+    var datesList = [
+      { y: 2026, m: 12, day: 14, endDay: 14, d: "14.12 14:20", title: "Народный 4 курс", sub: "Уход в 13:05 -> Рашпа, 64", star: true },
+      { y: 2026, m: 12, day: 17, endDay: 17, d: "17.12 10:30", title: "Народный 3НХ", sub: "Упор 3 курс", star: true },
+      { y: 2026, m: 12, day: 18, endDay: 18, d: "18.12", title: "Концерт Полянка", sub: "Костюмы -> Рашпа, 64", star: false },
+      { y: 2026, m: 12, day: 19, endDay: 19, d: "19.12 10:30", title: "Экзамен классика 1НХ", sub: "Мой экзамен", star: false },
+      { y: 2026, m: 12, day: 23, endDay: 23, d: "23.12 09:30/15:00", title: "Народный 1НХ+2НХ", sub: "Экзамен + 2 курс", star: true },
+      { y: 2026, m: 12, day: 25, endDay: 26, d: "25-26.12", title: "Показ Сказки 3к", sub: "Костюмы при участии", star: false }
+    ];
+
+    function clearEl(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function addRow(parent, topText, subText, clsTop, clsRow) {
+      var row = document.createElement("div");
+      row.className = "row" + (clsRow ? (" " + clsRow) : "");
+
+      var tDiv = document.createElement("div");
+      tDiv.className = "title-line" + (clsTop ? (" " + clsTop) : "");
+      tDiv.textContent = topText;
+      row.appendChild(tDiv);
+
+      if (subText) {
+        var sDiv = document.createElement("div");
+        sDiv.className = "sub";
+        sDiv.textContent = subText;
+        row.appendChild(sDiv);
+      }
+      parent.appendChild(row);
+    }
+
+    function dayStamp(y, m, day) {
+      return Math.floor(Date.UTC(y, m - 1, day) / 86400000);
+    }
+
+    function show(isTom) {
+      var now = new Date();
+      var baseStamp = dayStamp(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate());
+      var targetStamp = baseStamp + (isTom ? 1 : 0);
+      var targetDate = new Date(targetStamp * 86400000);
+
+      var idx = targetDate.getUTCDay();
+      var dayNum = targetDate.getUTCDate();
+      var monIdx = targetDate.getUTCMonth();
+      var cur = now.getUTCHours() * 60 + now.getUTCMinutes();
+
+      var info = dataByDay[idx];
+      var dtStr = dayNum + " " + monthsRu[monIdx];
+
+      dNameEl.textContent = daysRu[idx];
+      dMetaEl.textContent = info ? (" · " + dtStr + " · " + info.place) : (" · " + dtStr + " · 1Нх-9");
+
+      if (info && info.q) {
+        mapEl.style.display = "block";
+        mapEl.href = "https://yandex.ru/maps/?text=" + encodeURIComponent(info.q);
+        mapEl.textContent = "Выход " + info.leave + " · " + info.tr;
+      } else {
+        mapEl.style.display = "none";
+      }
+
+      clearEl(leftList);
+      if (!info || !info.items.length) {
+        nowBox.textContent = "Записей нет";
+        addRow(leftList, "", "На этот день ничего не забито", "", "");
+      } else {
+        var act = null, nxt = null, i;
+        for (i = 0; i < info.items.length; i++) {
+          if (!act && cur >= info.items[i].s && cur < info.items[i].e) act = info.items[i];
+          if (!nxt && cur < info.items[i].s) nxt = info.items[i];
+        }
+        if (isTom) {
+          nowBox.textContent = "1-е: " + info.items[0].name + " (" + info.items[0].t + ")";
+        } else if (act) {
+          nowBox.textContent = "Идёт: " + act.name + " · ост. " + (act.e - cur) + " мин";
+        } else if (nxt) {
+          nowBox.textContent = "Дальше: " + nxt.name + " · через " + (nxt.s - cur) + " мин";
+        } else {
+          nowBox.textContent = "На сегодня всё";
+        }
+
+        for (i = 0; i < info.items.length; i++) {
+          var it = info.items[i];
+          var gone = !isTom && cur >= it.e;
+          addRow(leftList, it.name + " · " + it.t, it.room, "", gone ? "gone" : "");
+        }
+      }
+
+      clearEl(rightList);
+      var added = 0;
+      for (var j = 0; j < datesList.length; j++) {
+        var r = datesList[j];
+        var sStamp = dayStamp(r.y, r.m, r.day);
+        var eStamp = dayStamp(r.y, r.m, r.endDay);
+        if (eStamp >= targetStamp) {
+          var dl = sStamp - targetStamp;
+          var tag = dl <= 0 ? "Сегодня" : (dl === 1 ? "Завтра" : (dl + "д"));
+          addRow(rightList, r.title + " · " + tag, r.d + " · " + r.sub, r.star ? "star" : "", "");
+          added++;
+        }
+      }
+      if (!added) {
+        addRow(rightList, "", "Актуальных дат нет", "", "");
+      }
+    }
+
+    document.getElementById("bToday").onclick = function () {
+      document.getElementById("bToday").className = "btn on";
+      document.getElementById("bTom").className = "btn";
+      show(false);
+    };
+    document.getElementById("bTom").onclick = function () {
+      document.getElementById("bTom").className = "btn on";
+      document.getElementById("bToday").className = "btn";
+      show(true);
+    };
+
+    try {
+      show(false);
+    } catch (err) {
+      nowBox.textContent = "Ошибка: " + (err && err.message ? err.message : String(err));
+    }
+  </script>
+</body>
+</html>
